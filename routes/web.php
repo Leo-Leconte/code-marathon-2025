@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 
 
@@ -20,6 +21,6 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
-Route::get('/article', function () {
-    return view('articles.show');
-})->name("article");
+Route::get('/article/{article}', function (Article $article) {
+    return view('articles.show', ['article' => $article]);
+})->name('article.show');
