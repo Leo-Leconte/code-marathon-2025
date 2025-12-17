@@ -1,12 +1,13 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
-use App\Models\User;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ArticleController::class, 'accueil'])
     ->name('accueil');
+
+Route::get('/articles', [ArticleController::class, 'index'])->name("articles");
 
 Route::get('/contact', function () {
     return view('statiques.contact');

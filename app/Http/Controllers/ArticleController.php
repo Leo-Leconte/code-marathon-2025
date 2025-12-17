@@ -15,8 +15,8 @@ class ArticleController extends Controller
     {
         $articles = Article::with('editeur')
             ->where('en_ligne', true)
-            ->inRandomOrder()
-            ->take(10)
+            ->latest()
+            ->take(6)
             ->get();
 
         return view('statiques.accueil', [
@@ -24,6 +24,17 @@ class ArticleController extends Controller
         ]);
     }
 
+    public function index()
+    {
+        $articles = Article::with('editeur')
+            ->where('en_ligne', true)
+            ->latest()
+            ->get();
+
+        return view('articles.index', [
+            'articles' => $articles
+        ]);
+    }
 
     public function create(){
 
