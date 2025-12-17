@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Article;
 
+
 class SearchController extends Controller
 {
     public function index(Request $request)

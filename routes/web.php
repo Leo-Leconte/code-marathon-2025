@@ -13,8 +13,11 @@ Route::get('/', [ArticleController::class, 'accueil'])
 Route::get('/articles', [ArticleController::class, 'index'])->name("articles");
 
 Route::get('/contact', function () {
-    return view('statiques.contact');
+    return view('statiques.contact'); // Enlève 'statiques.'
 })->name("contact");
+Route::post('/contact', function (Request $request) {
+    return back()->with('success', 'Votre message a bien été envoyé ! 🚀');
+});
 
 Route::get('/test-vite', function () {
     return view('statiques.test-vite');
