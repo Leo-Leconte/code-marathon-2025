@@ -221,3 +221,85 @@ a {
 .page-accueil a:not(.bouton-inscription):not(.bouton-article):hover {
     text-decoration: underline;
 }
+
+ .page-contact-container {
+     max-width: 800px;
+     margin: 40px auto;
+     padding: 0 20px;
+     font-family: sans-serif;
+ }
+
+.titre-contact {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* La carte effet "verre" */
+.form-card {
+    background: rgba(255, 255, 255, 0.05); /* Très transparent */
+    backdrop-filter: blur(10px); /* Flou */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.intro-text {
+    text-align: center;
+    color: #cccccc;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Champs de saisie */
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: rgba(15, 23, 42, 0.6); /* Fond sombre */
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    box-sizing: border-box; /* Important pour ne pas dépasser */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: #25b6ff;
+    box-shadow: 0 0 0 3px rgba(37, 182, 255, 0.2);
+}
+
+/* Bouton */
+.btn-submit {
+    width: 100%;
+    background-color: #25b6ff;
+    color: white;
+    font-weight: bold;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: #0ea5e9;
+    transform: translateY(-1px);
+}
