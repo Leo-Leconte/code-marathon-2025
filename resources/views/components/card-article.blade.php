@@ -1,7 +1,7 @@
 <div class="article-card" data-article-id="{{ $article->id ?? '' }}">
     <div>
         @if(isset($article) && !empty($article->image))
-            <img src="{{ asset('storage/articles' . $article->image) }}" alt="{{ $article->titre }}">
+            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
         @elseif(isset($imageUrl))
             <img src="{{ $imageUrl }}" alt="Image">
         @endif
