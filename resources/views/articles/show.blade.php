@@ -3,6 +3,7 @@
         <article>
             {{-- Modification & supression --}}
             <div>
+                <a href="{{ route('articles.create') }}">Créer un nouvel article</a>
                 <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
 
                 <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
