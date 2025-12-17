@@ -26,3 +26,6 @@ Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
     ->name('user.follow')
     ->middleware('auth');
+Route::get('/article', function () {
+    return view('articles.show');
+})->name("article");
