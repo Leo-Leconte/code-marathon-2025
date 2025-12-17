@@ -1,16 +1,14 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Models\User;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SearchController;
 
-
-Route::get('/', function () {
-    $articles = Article::where('est_actif', true)->latest()->get();
-    return view('statiques.accueil', compact('articles'));
-})->name("accueil");
+Route::get('/', [ArticleController::class, 'accueil'])
+    ->name('accueil');
 
 Route::get('/contact', function () {
     return view('statiques.contact');
@@ -24,6 +22,11 @@ Route::get('/home', function () {
     return view('statiques.home');
 })->name("home");
 
+
+// Modif pour créer les articles
+Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
+Route::post('/article/create', [ArticleController::class, 'store'])->name('articles.store');
+
 // Routes Utilisateur
 Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 
@@ -33,7 +36,6 @@ Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
 
 // Route Article (Temporaire via Closure)
 Route::get('/article/{article}', function (Article $article) {
-    // Assure-toi que la vue 'articles.show' existe
     return view('articles.show', ['article' => $article]);
 })->name('article.show');
 
