@@ -11,6 +11,20 @@ use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
+    public function accueil()
+    {
+        $articles = Article::with('editeur')
+            ->where('en_ligne', true)
+            ->inRandomOrder()
+            ->take(10)
+            ->get();
+
+        return view('statiques.accueil', [
+            'articles' => $articles
+        ]);
+    }
+
+
     public function create(){
 
         $rythmes = Rythme::all();
