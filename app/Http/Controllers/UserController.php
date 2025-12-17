@@ -10,36 +10,41 @@ class UserController extends Controller
 {
     public function show(User $user)
     {
-        // 1. Chargement des relations
-        // Note: Assure-toi que dans Article.php tu as bien une méthode 'caracteristiques()'
-        $user->load(['likes.caracteristiques', 'suiveurs', 'suivis']);
+        // 1. CHARGEMENT DES RELATIONS
+        // On charge 'rythme' et 'accessibilite' car 'caracteristiques' n'existe pas
+        $user->load(['likes.rythme', 'likes.accessibilite', 'suiveurs', 'suivis']);
 
-        // 2. Gestion des BROUILLONS (Ticket Page Personnelle)
+        // 2. GESTION DES BROUILLONS (Visible uniquement si c'est mon profil)
         $brouillons = collect();
-
         if (Auth::check() && Auth::id() === $user->id) {
-            // Utilise 'est_actif' comme défini dans la migration
+            // On récupère les articles où 'est_actif' est faux
+            // Note : Assure-toi que la relation 'mesArticles' existe dans User.php
             $brouillons = $user->mesArticles()->where('est_actif', false)->get();
         }
 
-        // 3. Calcul des préférences
+        // 3. CALCUL DES PRÉFÉRENCES (Rythmes + Accessibilités)
         $articlesAimes = $user->likes;
         $preferences = collect();
 
         foreach ($articlesAimes as $article) {
-            // Si l'article n'a pas de caractéristiques, ça évite le crash
-            if($article->caracteristiques) {
-                foreach ($article->caracteristiques as $caracteristique) {
-                    $preferences->push($caracteristique);
-                }
+            // Si l'article a un rythme, on l'ajoute
+            if ($article->rythme) {
+                $preferences->push($article->rythme);
+            }
+            // Si l'article a une accessibilité, on l'ajoute
+            if ($article->accessibilite) {
+                $preferences->push($article->accessibilite);
             }
         }
+
+        // On enlève les doublons (ex: éviter d'avoir 2 fois "Rock")
         $preferences = $preferences->unique('id');
 
-        // 4. Stats
+        // 4. STATISTIQUES
         $nbSuiveurs = $user->suiveurs->count();
         $nbSuivis = $user->suivis->count();
 
+        // 5. GESTION DU BOUTON SUIVRE
         $estDejaSuivi = false;
         if (Auth::check()) {
             $estDejaSuivi = $user->suiveurs->contains(Auth::id());
@@ -56,7 +61,6 @@ class UserController extends Controller
         ));
     }
 
-    // AJOUT DE LA MÉTHODE MANQUANTE
     public function toggleFollow(User $user)
     {
         $currentUser = Auth::user();

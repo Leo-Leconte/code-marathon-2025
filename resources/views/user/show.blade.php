@@ -3,19 +3,21 @@
 @section('contenu')
     <div class="container mx-auto px-4 py-8">
 
-        {{-- PARTIE 1 : En-tête du profil --}}
+        {{-- 1. EN-TÊTE DU PROFIL --}}
         <div class="bg-white shadow rounded-lg p-6 mb-6">
             <div class="flex justify-between items-center">
                 <div>
-                    <h1 class="text-3xl font-bold">{{ $user->name }}</h1>
-                    <p class="text-gray-600">Membre depuis {{ $user->created_at->format('d/m/Y') }}</p>
+                    <h1 class="text-3xl font-bold text-gray-800">{{ $user->name }}</h1>
+                    <p class="text-gray-600">Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
                 </div>
 
+                {{-- Bouton Suivre / Ne plus suivre (Caché si c'est mon propre profil) --}}
                 @auth
                     @if(Auth::id() !== $user->id)
                         <form action="{{ route('user.follow', $user->id) }}" method="POST">
                             @csrf
-                            <button type="submit" class="px-4 py-2 rounded text-white {{ $estDejaSuivi ? 'bg-gray-500 hover:bg-gray-600' : 'bg-blue-600 hover:bg-blue-700' }}">
+                            <button type="submit"
+                                    class="px-4 py-2 rounded text-white transition duration-300 {{ $estDejaSuivi ? 'bg-gray-500 hover:bg-gray-600' : 'bg-blue-600 hover:bg-blue-700' }}">
                                 {{ $estDejaSuivi ? 'Ne plus suivre' : 'Suivre' }}
                             </button>
                         </form>
@@ -23,79 +25,96 @@
                 @endauth
             </div>
 
-            <div class="flex gap-6 mt-4 border-t pt-4">
+            {{-- Statistiques --}}
+            <div class="flex gap-8 mt-6 border-t pt-4">
                 <div class="text-center">
-                    <span class="block text-xl font-bold">{{ $nbSuiveurs }}</span>
-                    <span class="text-gray-500 text-sm">Abonnés</span>
+                    <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuiveurs }}</span>
+                    <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnés</span>
                 </div>
                 <div class="text-center">
-                    <span class="block text-xl font-bold">{{ $nbSuivis }}</span>
-                    <span class="text-gray-500 text-sm">Abonnements</span>
+                    <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuivis }}</span>
+                    <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnements</span>
                 </div>
             </div>
         </div>
 
-        {{-- Grille principale --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-            {{-- PARTIE 2 : Préférences --}}
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-xl font-bold mb-4">Ses préférences</h2>
+            {{-- COLONNE GAUCHE (1/3) : Préférences --}}
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">Ses préférences</h2>
 
-                @if($preferences->isEmpty())
-                    <p class="text-gray-500 italic">Aucune préférence détectée.</p>
-                @else
-                    <div class="flex flex-wrap gap-2">
-                        @foreach($preferences as $pref)
-                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">
-                                {{ $pref->nom ?? $pref->libelle ?? 'Tag' }}
-                            </span>
-                        @endforeach
+                    @if($preferences->isEmpty())
+                        <p class="text-gray-500 italic text-sm">Aucune préférence détectée pour le moment.</p>
+                    @else
+                        <div class="flex flex-wrap gap-2">
+                            @foreach($preferences as $pref)
+                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                    {{ $pref->nom ?? $pref->libelle ?? 'Tag' }}
+                                </span>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            </div>
+
+            {{-- COLONNE DROITE (2/3) : Articles --}}
+            <div class="lg:col-span-2 space-y-6">
+
+                {{-- 2. MES BROUILLONS (Visible uniquement par le propriétaire) --}}
+                @if(isset($brouillons) && $brouillons->isNotEmpty())
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 shadow rounded-lg p-6">
+                        <h2 class="text-lg font-bold mb-4 text-yellow-800 flex items-center gap-2">
+                            🚧 Mes articles en cours de rédaction
+                        </h2>
+                        <ul class="space-y-3">
+                            @foreach($brouillons as $brouillon)
+                                <li class="flex justify-between items-center bg-white p-3 rounded shadow-sm">
+                                    <span class="font-semibold text-gray-700">
+                                        {{ $brouillon->titre ?? 'Sans titre' }}
+                                    </span>
+                                    <span class="text-xs font-bold bg-yellow-200 text-yellow-800 px-2 py-1 rounded">
+                                        Brouillon
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
-            </div>
 
-            {{-- PARTIE 3 : Articles aimés --}}
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-xl font-bold mb-4">Articles aimés</h2>
+                {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">Articles aimés</h2>
 
-                @if($articlesAimes->isEmpty())
-                    <p class="text-gray-500 italic">Aucun article aimé.</p>
-                @else
-                    <ul class="space-y-3">
-                        @foreach($articlesAimes as $article)
-                            <li class="border-b pb-2 last:border-0">
-                                <a href="{{ route('article.show', $article->id) }}" class="text-blue-600 hover:underline font-semibold">
-                                    {{ $article->titre ?? $article->title }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
-            </div>
+                    @if($articlesAimes->isEmpty())
+                        <p class="text-gray-500 italic">Cet utilisateur n'a pas encore aimé d'articles.</p>
+                    @else
+                        <div class="grid gap-4">
+                            @foreach($articlesAimes as $article)
+                                <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded transition">
+                                    {{-- Image miniature (optionnel) --}}
+                                    @if($article->image)
+                                        <img src="{{ asset($article->image) }}" class="w-16 h-16 object-cover rounded" alt="img">
+                                    @else
+                                        <div class="w-16 h-16 bg-gray-200 rounded flex items-center justify-center text-gray-400">?</div>
+                                    @endif
 
-            {{-- PARTIE BROUILLONS (Visible uniquement par le propriétaire) --}}
-            {{-- Je l'ai mis ici pour qu'il prenne toute la largeur en bas de la grille --}}
-            @if(isset($brouillons) && $brouillons->isNotEmpty())
-                <div class="col-span-1 md:col-span-2 bg-yellow-50 border border-yellow-200 shadow rounded-lg p-6">
-                    <h2 class="text-xl font-bold mb-4 text-yellow-800">
-                        🚧 Mes articles en cours de rédaction
-                    </h2>
-                    <ul class="space-y-3">
-                        @foreach($brouillons as $brouillon)
-                            <li class="flex justify-between items-center border-b border-yellow-200 pb-2 last:border-0">
-                                <span class="font-semibold text-yellow-900">
-                                    {{ $brouillon->titre ?? $brouillon->title }}
-                                </span>
-                                <span class="text-xs font-bold bg-yellow-200 text-yellow-800 px-2 py-1 rounded">
-                                    Brouillon
-                                </span>
-                            </li>
-                        @endforeach
-                    </ul>
+                                    <div>
+                                        <a href="{{ route('article.show', $article->id) }}" class="text-lg font-semibold text-blue-600 hover:underline">
+                                            {{ $article->titre }}
+                                        </a>
+                                        <p class="text-sm text-gray-500">
+                                            {{ Str::limit($article->resume, 60) }}
+                                        </p>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
-            @endif
 
+            </div>
         </div>
     </div>
 @endsection

@@ -3,10 +3,12 @@
 use App\Models\User;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
 
 Route::get('/', function () {
-    return view('welcome');
+    $articles = Article::where('est_actif', true)->latest()->get();
+    return view('statiques.accueil', compact('articles'));
 })->name("accueil");
 
 Route::get('/contact', function () {
