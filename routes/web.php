@@ -28,6 +28,11 @@ Route::get('/home', function () {
 Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
 Route::post('/article/create', [ArticleController::class, 'store'])->name('articles.store');
 
+// Modif pour modifier les articles
+Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+Route::put('/article/{article}', [ArticleController::class, 'update'])->name('articles.update');
+Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+
 // Routes Utilisateur
 Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 
