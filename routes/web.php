@@ -22,4 +22,6 @@ Route::get('/home', function () {
     return view('statiques.home');
 })->name("home");
 
-
+Route::get('/article', function () {
+    return view('articles.show');
+})->name("article");
