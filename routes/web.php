@@ -3,6 +3,8 @@
 use App\Http\Controllers\ArticleController;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\SearchController;
 
 Route::get('/', [ArticleController::class, 'accueil'])
     ->name('accueil');
@@ -21,6 +23,34 @@ Route::get('/home', function () {
     return view('statiques.home');
 })->name("home");
 
+
+// Modif pour créer les articles
+Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
+Route::post('/article/create', [ArticleController::class, 'store'])->name('articles.store');
+
+// Routes Utilisateur
+Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
+
+Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
+    ->name('user.follow')
+    ->middleware('auth');
+
+// Route Article (Temporaire via Closure)
 Route::get('/article/{article}', function (Article $article) {
     return view('articles.show', ['article' => $article]);
 })->name('article.show');
+
+// --- RECHERCHE ---
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+
+// --- UTILISATEUR (Suite) ---
+// Listes Abonnés / Abonnements
+Route::get('/user/{user}/followers', [UserController::class, 'followers'])->name('user.followers');
+Route::get('/user/{user}/followings', [UserController::class, 'followings'])->name('user.followings');
+
+// Modification / Suppression (Protégées par auth)
+Route::middleware('auth')->group(function () {
+    Route::get('/user/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::delete('/user/{user}', [UserController::class, 'destroy'])->name('user.destroy');
+});
