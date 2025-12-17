@@ -32,7 +32,7 @@ Bref : une aventure nocturne minimaliste, un suspense à hauteur d’enfant, et 
             'texte' => $texte,
             'image' => '/images/au-clair-de-la-lune.jpg',
             'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
-            "est_actif" => true,
+            "en_ligne" => true,
             "nb_vues" => 50,
             "user_id" => 1,
             "rythme_id" => 1,
@@ -52,7 +52,7 @@ Bref : une aventure nocturne minimaliste, un suspense à hauteur d’enfant, et 
                 "rythme_id" => $faker->numberBetween(1, 5),
                 "accessibilite_id" => $faker->numberBetween(1, 5),
                 "conclusion_id" => $faker->numberBetween(1, 5),
-                "est_actif" => $faker->boolean(),
+                "en_ligne" => $faker->boolean(),
                 "nb_vues" => $faker->numberBetween(0, 20),
             ]);
     }
