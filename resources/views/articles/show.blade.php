@@ -62,5 +62,8 @@
                 <p>Aucun commentaire pour cet article.</p>
             @endif
         </section>
+
+        <x-card-like-button :article="$article" />
+
     @endsection
 </x-layout.app>
