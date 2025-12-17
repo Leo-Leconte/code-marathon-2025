@@ -22,7 +22,7 @@
             {{-- Image --}}
             @if(!empty($article->image))
                 <div>
-                    <img src="{{ asset('images/' . $article->image) }}" alt="Image">
+                    <img src="{{ asset($article->image) }}" alt="Image">
                 </div>
             @endif
 
