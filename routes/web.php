@@ -20,6 +20,11 @@ Route::get('/home', function () {
     return view('statiques.home');
 })->name("home");
 
+
+// Modif pour créer les articles
+Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
+Route::post('/article/create', [ArticleController::class, 'store'])->name('articles.store');
+
 Route::get('/article/{article}', function (Article $article) {
     return view('articles.show', ['article' => $article]);
 })->name('article.show');
