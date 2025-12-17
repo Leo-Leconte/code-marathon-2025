@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('image')->nullable(); // Mieux vaut nullable si pas d'image
             $table->string('media')->nullable();
 
-            // $table->boolean("en_ligne"); // Suppression du doublon
+
             $table->boolean('en_ligne')->default(false);
             $table->integer('nb_vues')->default(0);
 

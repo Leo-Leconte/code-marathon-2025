@@ -17,33 +17,25 @@
             <hr>
 
             {{-- Titre --}}
-            <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
-
-            {{-- Image --}}
+            <h1><strong>Titre :</strong> {{ $article->titre ?? 'Titre manquant' }}</h1>
+            <p><strong>Vues :</strong> {{ $article->nb_vues ?? 0 }}</p>
             @if(!empty($article->image))
-                <div>
-                    <img src="{{ asset($article->image) }}" alt="Image">
-                </div>
+                <p><strong>Image :</strong></p>
+                <img src="{{ asset($article->image) }}" alt="Image de l'article" >
             @endif
-
-            {{-- Lecteur Audio --}}
-            @if(!empty($article->media))
-                <div>
-                    <p>Audio :</p>
-                    <audio controls>
-                        <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
-                        Votre navigateur ne supporte pas l'élément audio.
-                    </audio>
-                </div>
-            @endif
-
-            {{-- Résumé --}}
+            <p><strong>Caractéristique :</strong> {{$article->caracteristique ?? ''}}</p>
             <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
-
-            {{-- Corps de l'article --}}
             <div>
-                {!! nl2br(e($article->texte ?? '')) !!}
+                <strong>Contenu :</strong> {!! nl2br(e($article->texte ?? '')) !!}
             </div>
+
+            @if(!empty($article->media))
+                <p><strong>Audio :</strong></p>
+                <audio controls preload="none">
+                    <source src="{{ asset($article->media) }}">
+                    Votre navigateur ne supporte pas l'élément audio.
+                </audio>
+            @endif
             {{-- Autre --}}
 
             <p>
@@ -57,5 +49,17 @@
                 <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
             </p>
         </article>
+        <section>
+            <h2>Commentaires</h2>
+            @if($article->avis && $article->avis->count() > 0)
+                <div>
+                    @foreach($article->avis as $commentaire)
+                        <x-card-commentaire :commentaire="$commentaire"/>
+                    @endforeach
+                </div>
+            @else
+                <p>Aucun commentaire pour cet article.</p>
+            @endif
+        </section>
     @endsection
 </x-layout.app>
