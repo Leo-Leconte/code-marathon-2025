@@ -1,53 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Créer un article</title>
-</head>
-<body>
-<h1>Nouvel article</h1>
+@extends('components.layout.app')
+@section('contenu')
+    <h1>Nouvel article</h1>
 
-<form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
-    @csrf
+    <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
 
-    <p>Titre : <input type="text" name="titre" required></p>
+        <p>Titre : <input type="text" name="titre" required></p>
 
-    <p>Résumé : <br>
-        <textarea name="resume" required></textarea></p>
+        <p>Résumé : <br>
+            <textarea name="resume" required></textarea></p>
 
-    <p>Texte : <br>
-        <textarea name="texte" required></textarea></p>
+        <p>Texte : <br>
+            <textarea name="texte" required></textarea></p>
 
-    <p>Image (Comme la photo d'accroche, jsp comment le formuler là) : <input type="file" name="image" required></p>
+        <p>Image : <input type="file" name="image" required></p>
 
-    <p>Son (Média donc) : <input type="file" name="media" required></p>
+        <p>Son (Média) : <input type="file" name="media" required></p>
 
-    <p>Rythme :
-        <select name="rythme_id" required>
-            @foreach($rythmes as $rythme)
-                <option value="{{ $rythme->id }}">{{ $rythme->nom }}</option>
-            @endforeach
-        </select>
-    </p>
+        <p>Rythme :
+            <select name="rythme_id" required>
+                @foreach($rythmes as $rythme)
+                    <option value="{{ $rythme->id }}">{{ $rythme->nom }}</option>
+                @endforeach
+            </select>
+        </p>
 
-    <p>Accessibilité :
-        <select name="accessibilite_id" required>
-            @foreach($accessibilites as $acc)
-                <option value="{{ $acc->id }}">{{ $acc->nom }}</option>
-            @endforeach
-        </select>
-    </p>
+        <p>Accessibilité :
+            <select name="accessibilite_id" required>
+                @foreach($accessibilites as $acc)
+                    <option value="{{ $acc->id }}">{{ $acc->nom }}</option>
+                @endforeach
+            </select>
+        </p>
 
-    <p>Conclusion :
-        <select name="conclusion_id" required>
-            @foreach($conclusions as $concl)
-                <option value="{{ $concl->id }}">{{ $concl->nom }}</option>
-            @endforeach
-        </select>
-    </p>
+        <p>Conclusion :
+            <select name="conclusion_id" required>
+                @foreach($conclusions as $concl)
+                    <option value="{{ $concl->id }}">{{ $concl->nom }}</option>
+                @endforeach
+            </select>
+        </p>
 
-    <p><input type="checkbox" name="en_ligne" value="1"> Activer (en ligne)</p>
+        <p><input type="checkbox" name="en_ligne" value="1"> Activer (en ligne)</p>
 
-    <button type="submit">Enregistrer</button>
-</form>
-</body>
-</html>
+        <button type="submit">Enregistrer</button>
+    </form>
+@endsection
