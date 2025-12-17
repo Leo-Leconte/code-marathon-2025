@@ -8,7 +8,7 @@
 
         {{-- 2. On ajoute la classe 'image-article' sur les balises img --}}
         @if(isset($article) && !empty($article->image))
-            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" class="image-article">
+            <img src="{{ asset('' . $article->image) }}" alt="{{ $article->titre }}" class="image-article">
         @elseif(isset($imageUrl))
             <img src="{{ $imageUrl }}" alt="Image" class="image-article">
         @endif

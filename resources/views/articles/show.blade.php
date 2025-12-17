@@ -22,7 +22,7 @@
             <p><strong>Vues :</strong> {{ $article->nb_vues ?? 0 }}</p>
             @if(!empty($article->image))
                 <p><strong>Image :</strong></p>
-                <img src="{{ asset($article->image) }}" alt="Image de l'article" >
+                <img src="{{ asset('storage/articles' . $article->image) }}" alt="Image de l'article" >
             @endif
             <p><strong>Caractéristique :</strong> {{$article->caracteristique ?? ''}}</p>
             <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
