@@ -1,27 +1,42 @@
-<article class="carte-populaire">
-    @if(isset($article) && !empty($article->image))
-        <img class="image-article" src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
-    @elseif(isset($imageUrl))
-        <img class="image-article" src="{{ $imageUrl }}" alt="Image">
-    @endif
+@props(['article', 'title', 'imageUrl', 'linkUrl', 'linkText'])
 
-    <div class="bas-carte">
-        <p class="texte-article">
-            {{ $article->titre ?? ($title ?? 'Titre') }}
-        </p>
+{{-- 1. On change 'article-card' par 'carte-populaire' --}}
+<div class="carte-populaire" data-article-id="{{ $article->id ?? '' }}">
 
-        @if(isset($article))
-<a class="bouton-article" href="{{ route('article.show', ['article' => $article->id]) }}">
-    <i class="bx bx-chevron-right icone-fleche"></i>
-</a>
+    {{-- Je garde ta div intermédiaire --}}
+    <div style="display: flex; flex-direction: column; height: 100%;">
 
-
-
-
-        @elseif(isset($linkUrl) && isset($linkText))
-            <a class="bouton-article bouton-bleu" href="{{ $linkUrl }}">
-                {{ $linkText }}
-            </a>
+        {{-- 2. On ajoute la classe 'image-article' sur les balises img --}}
+        @if(isset($article) && !empty($article->image))
+            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}" class="image-article">
+        @elseif(isset($imageUrl))
+            <img src="{{ $imageUrl }}" alt="Image" class="image-article">
         @endif
+
+        {{-- 3. On ajoute 'bas-carte' ici --}}
+        <div class="bas-carte">
+
+            {{-- 4. IMPORTANT : On doit grouper le H2 et le P dans 'texte-article'
+                 pour qu'ils soient à gauche, et le bouton à droite --}}
+            <div class="texte-article">
+                <h2 style="font-size: 14px; font-weight: bold; margin:0;">
+                    {{ $article->titre ?? ($title ?? 'Titre') }}
+                </h2>
+                <p style="margin:0; opacity: 0.8;">
+                    {{ Str::limit($article->resume ?? ($slot ?? 'Résumé absent'), 40) }}
+                </p>
+            </div>
+
+            {{-- 5. On ajoute les classes du bouton sur les liens --}}
+            @if(isset($article))
+                <a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article bouton-bleu">
+                    Lire
+                </a>
+            @elseif(isset($linkUrl) && isset($linkText))
+                <a href="{{ $linkUrl }}" class="bouton-article bouton-bleu">
+                    {{ $linkText }}
+                </a>
+            @endif
+        </div>
     </div>
-</article>
+</div>
