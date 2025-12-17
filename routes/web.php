@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -23,3 +24,7 @@ Route::get('/home', function () {
 Route::get('/article', function () {
     return view('articles.show');
 })->name("article");
+
+// Modif pour créer les articles
+Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
+Route::post('/article/create', [ArticleController::class, 'store'])->name('articles.store');
