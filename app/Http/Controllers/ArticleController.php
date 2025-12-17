@@ -83,6 +83,51 @@ class ArticleController extends Controller
         ]);
 
         // Et une redirection pour terminer, je rajouterai plus tard si j'ai oublié quelque chose, aucun soucis à ce niveau-là
-        return redirect()->route('home')->with("L'article a bien été enregistré !!");
+        return redirect()->route('accueil')->with("L'article a bien été enregistré !!");
+    }
+    public function edit(Article $article)
+    {
+        $rythmes = Rythme::all();
+        $accessibilites = Accessibilite::all();
+        $conclusions = Conclusion::all();
+
+        return view('articles.edit', [
+            'article' => $article,
+            'rythmes' => $rythmes,
+            'accessibilites' => $accessibilites,
+            'conclusions' => $conclusions
+        ]);
+    }
+    public function update(Request $request, Article $article)
+    {
+        $validatedData = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'image|mimes:jpeg,png,jpg',
+            'media' => 'mimes:mp3,wav,ogg|max:15000',
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $validatedData['image'] = $request->file('image')->store('articles/images', 'public');
+        }
+
+        if ($request->hasFile('media')) {
+            $validatedData['media'] = $request->file('media')->store('articles/sons', 'public');
+        }
+
+        $article->update(array_merge($validatedData, [
+            'en_ligne' => $request->has('en_ligne')
+        ]));
+
+        return redirect()->route('accueil')->with('success', 'Article mis à jour !');
+    }
+    public function destroy(Article $article)
+    {
+        $article->delete();
+        return redirect()->route('accueil')->with('status', 'Article supprimé !');
     }
 }

@@ -1,6 +1,22 @@
 <x-layout.app :title="$article->titre ?? 'Article'">
     @section('contenu')
         <article>
+            {{-- Modification & supression --}}
+            <div>
+                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
+
+                <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
+                        [ Supprimer ]
+                    </button>
+                </form>
+            </div>
+
+            <hr>
+
+            {{-- Titre --}}
             <h1><strong>Titre :</strong> {{ $article->titre ?? 'Titre manquant' }}</h1>
             <p><strong>Vues :</strong> {{ $article->nb_vues ?? 0 }}</p>
             @if(!empty($article->image))
@@ -19,7 +35,18 @@
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
             @endif
+            {{-- Autre --}}
+
+            <p>
+                <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} |
+                <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }}
+            </p>
+
             <p>Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
+
+            <p>
+                <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
+            </p>
         </article>
         <section>
             <h2>Commentaires</h2>
