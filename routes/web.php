@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
 
 Route::get('/', function () {
@@ -20,4 +21,8 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 
+Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
+    ->name('user.follow')
+    ->middleware('auth');
