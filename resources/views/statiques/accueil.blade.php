@@ -1,14 +1,17 @@
 <x-layout.app title="Accueil">
     @section('contenu')
-        C'est le point de départ.
-        @php
-            $firstArticle = \App\Models\Article::first();
-        @endphp
 
-        @if($firstArticle)
-            <x-card-article :article="$firstArticle" />
-        @else
+        <div>
+        <h2> Découvrir un article aléatoire </h2>
+        </div>
+
+        <div>
+        @forelse($articles as $article)
+            <x-card-article :article="$article" />
+        @empty
             <p>Aucun article disponible pour le moment.</p>
-        @endif
+        @endforelse
+        <div>
+
     @endsection
 </x-layout.app>
