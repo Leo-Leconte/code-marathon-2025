@@ -12,7 +12,7 @@ Route::get('/', [ArticleController::class, 'accueil'])
 Route::get('/articles', [ArticleController::class, 'index'])->name("articles");
 
 Route::get('/contact', function () {
-    return view('statiques.contact');
+    return view('contact'); // Enlève 'statiques.'
 })->name("contact");
 
 Route::get('/test-vite', function () {
