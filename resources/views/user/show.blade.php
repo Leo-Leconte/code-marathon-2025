@@ -69,26 +69,27 @@
             {{-- COLONNE DROITE (2/3) : Articles --}}
             <div class="lg:col-span-2 space-y-6">
 
-                {{-- 2. MES BROUILLONS (Visible uniquement par le propriétaire) --}}
+                {{-- SECTION BROUILLONS (Visible uniquement si c'est MON profil) --}}
                 @if(isset($brouillons) && $brouillons->isNotEmpty())
-                    <div class="bg-yellow-50 border-l-4 border-yellow-400 shadow rounded-lg p-6">
-                        <h2 class="text-lg font-bold mb-4 text-yellow-800 flex items-center gap-2">
-                            🚧 Mes articles en cours de rédaction
-                        </h2>
-                        <ul class="space-y-3">
+
+                    <div style="margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 40px;">
+                        <h2 class="titre-section">📝 Mes articles en cours de rédaction</h2>
+                        <p style="text-align: center; color: #aaa; margin-bottom: 30px;">
+                            Ces articles ne sont pas encore visibles par les autres utilisateurs.
+                        </p>
+
+                        {{-- On réutilise ta grille CSS existante --}}
+                        <div class="grille-articles">
                             @foreach($brouillons as $brouillon)
-                                <li class="flex justify-between items-center bg-white p-3 rounded shadow-sm">
-                                    <span class="font-semibold text-gray-700">
-                                        {{ $brouillon->titre ?? 'Sans titre' }}
-                                    </span>
-                                    <span class="text-xs font-bold bg-yellow-200 text-yellow-800 px-2 py-1 rounded">
-                                        Brouillon
-                                    </span>
-                                </li>
+                                {{-- On utilise le composant carte avec ton design bleu --}}
+                                <x-card-article :article="$brouillon" />
                             @endforeach
-                        </ul>
+                        </div>
                     </div>
+
                 @endif
+
+                {{-- ... (Le reste de ta page, ex: Articles aimés) ... --}}
 
                 {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
                 <div class="bg-white shadow rounded-lg p-6">

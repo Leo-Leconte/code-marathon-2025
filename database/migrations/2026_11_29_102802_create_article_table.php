@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('titre');
             $table->text('resume');
             $table->text('texte');
-            $table->string('image')->nullable(); // Mieux vaut nullable si pas d'image
+            $table->string('image')->nullable();
             $table->string('media')->nullable();
 
 
@@ -34,6 +34,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('articles'); // CORRECTION : 'articles' avec un 's'
+        Schema::dropIfExists('articles');
     }
 };
