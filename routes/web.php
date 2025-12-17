@@ -4,6 +4,7 @@ use App\Models\User;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SearchController;
 
 
 Route::get('/', function () {
@@ -35,3 +36,18 @@ Route::get('/article/{article}', function (Article $article) {
     // Assure-toi que la vue 'articles.show' existe
     return view('articles.show', ['article' => $article]);
 })->name('article.show');
+
+// --- RECHERCHE ---
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+
+// --- UTILISATEUR (Suite) ---
+// Listes Abonnés / Abonnements
+Route::get('/user/{user}/followers', [UserController::class, 'followers'])->name('user.followers');
+Route::get('/user/{user}/followings', [UserController::class, 'followings'])->name('user.followings');
+
+// Modification / Suppression (Protégées par auth)
+Route::middleware('auth')->group(function () {
+    Route::get('/user/{user}/edit', [UserController::class, 'edit'])->name('user.edit');
+    Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
+    Route::delete('/user/{user}', [UserController::class, 'destroy'])->name('user.destroy');
+});

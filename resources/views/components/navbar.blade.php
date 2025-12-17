@@ -15,4 +15,8 @@
         <a href="{{route("login")}}">Login</a>
         <a href="{{route("register")}}">Register</a>
     @endauth
+    <form action="{{ route('search') }}" method="GET" class="flex items-center ml-4">
+        <input type="text" name="q" placeholder="Rechercher..." class="border rounded-l px-2 py-1 text-black">
+        <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded-r">🔍</button>
+    </form>
 </nav>

@@ -8,6 +8,11 @@
             <div class="flex justify-between items-center">
                 <div>
                     <h1 class="text-3xl font-bold text-gray-800">{{ $user->name }}</h1>
+                    @if(Auth::id() === $user->id)
+                        <a href="{{ route('user.edit', $user->id) }}" class="text-sm bg-gray-200 text-gray-700 px-3 py-1 rounded hover:bg-gray-300 ml-4">
+                            ⚙️ Modifier mon profil
+                        </a>
+                    @endif
                     <p class="text-gray-600">Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
                 </div>
 
@@ -27,16 +32,18 @@
 
             {{-- Statistiques --}}
             <div class="flex gap-8 mt-6 border-t pt-4">
-                <div class="text-center">
-                    <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuiveurs }}</span>
-                    <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnés</span>
+                <div>
+                    <a href="{{ route('user.followers', $user->id) }}" class="text-center hover:bg-gray-50 p-2 rounded">
+                        <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuiveurs }}</span>
+                        <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnés</span>
+                    </a>
                 </div>
-                <div class="text-center">
+                <div>
+                <a href="{{ route('user.followings', $user->id) }}" class="text-center hover:bg-gray-50 p-2 rounded">
                     <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuivis }}</span>
                     <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnements</span>
-                </div>
+                </a>
             </div>
-        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
