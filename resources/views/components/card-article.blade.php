@@ -1,19 +1,16 @@
-<div class="article-card" data-article-id="{{ $article->id ?? '' }}">
-    <div>
-        @if(isset($article) && !empty($article->image))
-            <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
-        @elseif(isset($imageUrl))
-            <img src="{{ $imageUrl }}" alt="Image">
-        @endif
-        <div>
-            <h2>{{ $article->titre ?? ($title ?? 'Titre') }}</h2>
-            <p>{{ $article->resume ?? ($slot ?? 'Résumé absent') }}</p>
+<div>
+    @if(!empty($article->image))
+        {{-- Path des images fonctionnel --}}
+        <img src="{{ str_starts_with($article->image, '/') ? asset($article->image) : asset('storage/' . $article->image) }}" alt="Image">
+    @endif
 
-            @if(isset($article))
-                <a href="{{ route('article.show', ['article' => $article->id]) }}">Lire l'article</a>
-            @elseif(isset($linkUrl) && isset($linkText))
-                <a href="{{ $linkUrl }}">{{ $linkText }}</a>
-            @endif
-        </div>
-    </div>
+    <h2>{{ $article->titre }}</h2>
+    <p>{{ $article->resume }}</p>
+
+    <p>
+        Rythme : {{ $article->rythme->nom ?? '' }} <br>
+        Accessibilité : {{ $article->accessibilite->nom ?? '' }}
+    </p>
+
+    <a href="{{ route('article.show', $article->id) }}">Lire l'article</a>
 </div>
