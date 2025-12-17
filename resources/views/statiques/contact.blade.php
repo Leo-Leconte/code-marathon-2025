@@ -1,17 +1,50 @@
-<x-layout.app>
-    @section('contenu')
-        <form>
-            <label for="sujet">Sujet du message :</label>
-            <select name="sujet" id="sujet" required>
-                <option value="">-- Choisissez un sujet --</option>
-                <option value="bug">Signaler un bug</option>
-                <option value="partenariat">Demande de partenariat</option>
-                <option value="autre">Autre demande</option>
-            </select>
-            <input type="text" name="name" placeholder="Votre nom" required>
-            <input type="email" name="email" placeholder="Votre email" required>
-            <textarea name="message" placeholder="Votre message" required></textarea>
-            <button type="submit">Envoyer</button>
-        </form>
-    @endsection
-</x-layout.app>
+@extends('components.layout.app')
+
+@section('contenu')
+
+
+    <div class="page-contact-container">
+
+        <h1 class="titre-contact">Contactez-nous</h1>
+
+        <div class="form-card">
+            <p class="intro-text">
+                Une question ? Une suggestion ? N'hésitez pas à nous écrire via ce formulaire.
+            </p>
+            @if(session('success'))
+                <div style="background-color: #10b981; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold;">
+                    {{ session('success') }}
+                </div>
+            @endif
+            <form action="#" method="POST">
+                @csrf
+
+                {{-- Email --}}
+                <div class="form-group">
+                    <label for="email" class="form-label">Votre Email</label>
+                    <input type="email" id="email" name="email" class="form-input"
+                           placeholder="exemple@email.com" required>
+                </div>
+
+                {{-- Sujet --}}
+                <div class="form-group">
+                    <label for="sujet" class="form-label">Sujet</label>
+                    <input type="text" id="sujet" name="sujet" class="form-input"
+                           placeholder="Le sujet de votre message" required>
+                </div>
+
+                {{-- Message --}}
+                <div class="form-group">
+                    <label for="message" class="form-label">Votre Message</label>
+                    <textarea id="message" name="message" rows="5" class="form-textarea"
+                              placeholder="Écrivez votre message ici..." required></textarea>
+                </div>
+
+                {{-- Bouton --}}
+                <button type="submit" class="btn-submit">
+                    Envoyer le message 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+@endsection
