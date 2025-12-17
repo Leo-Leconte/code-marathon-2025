@@ -1,0 +1,4 @@
+<header>
+
+    <x-navbar/>
+</header>

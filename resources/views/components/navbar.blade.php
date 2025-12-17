@@ -1,0 +1,38 @@
+<nav class="navigation">
+    <div class="logo">
+        <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Motown Avenue">
+    </div>
+
+    <div class="liens">
+        <a href="{{ route('accueil') }}">Accueil</a>
+        <a href="#articles">Articles</a>
+        <a href="{{ route('test-vite') }}">Test Vite</a>
+        <a href="{{ route('contact') }}">Contact</a>
+    </div>
+
+    <form action="{{ route('search') }}" method="GET" class="recherche">
+        <span class="icone-recherche"></span>
+        <input type="text" name="q" placeholder="Recherche...">
+    </form>²
+
+    <div class="actions">
+        @auth
+            <a href="{{ route('user.show', Auth::user()) }}" class="bouton-inscription">
+                {{ Auth::user()->name }}
+            </a>
+
+            <a href="{{ route('logout') }}"
+               onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+               class="bouton-inscription">
+                Logout
+            </a>
+
+            <form id="logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+            </form>
+        @else
+            <a href="{{ route('login') }}" class="bouton-inscription">Login</a>
+            <a href="{{ route('register') }}" class="bouton-inscription">Register</a>
+        @endauth
+    </div>
+</nav>
