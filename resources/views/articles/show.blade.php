@@ -1,15 +1,61 @@
 <x-layout.app :title="$article->titre ?? 'Article'">
     @section('contenu')
         <article>
+            {{-- Modification & supression --}}
+            <div>
+                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
+
+                <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
+                        [ Supprimer ]
+                    </button>
+                </form>
+            </div>
+
+            <hr>
+
+            {{-- Titre --}}
             <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
+
+            {{-- Image --}}
             @if(!empty($article->image))
-                <img src="{{ asset($article->image) }}" alt="Image de l'article" >
+                <div>
+                    <img src="{{ asset('images/' . $article->image) }}" alt="Image">
+                </div>
             @endif
+
+            {{-- Lecteur Audio --}}
+            @if(!empty($article->media))
+                <div>
+                    <p>Audio :</p>
+                    <audio controls>
+                        <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                </div>
+            @endif
+
+            {{-- Résumé --}}
             <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
+
+            {{-- Corps de l'article --}}
             <div>
                 {!! nl2br(e($article->texte ?? '')) !!}
             </div>
+            {{-- Autre --}}
+
+            <p>
+                <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} |
+                <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }}
+            </p>
+
             <p>Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
+
+            <p>
+                <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
+            </p>
         </article>
     @endsection
 </x-layout.app>
