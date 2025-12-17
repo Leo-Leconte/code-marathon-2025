@@ -1,15 +1,15 @@
 <x-layout.app :title="$article->titre ?? 'Article'">
     @section('contenu')
         <article>
-            {{-- Modification & supression --}}
+            {{-- Modification & suppression --}}
             <div>
-                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
+                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">Modifier</a>
 
                 <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
-                        [ Supprimer ]
+                        Supprimer
                     </button>
                 </form>
             </div>
@@ -17,26 +17,35 @@
             <hr>
 
             {{-- Titre --}}
-            <h1><strong>Titre :</strong> {{ $article->titre ?? 'Titre manquant' }}</h1>
-            <p><strong>Vues :</strong> {{ $article->nb_vues ?? 0 }}</p>
-            @if(!empty($article->image))
-                <p><strong>Image :</strong></p>
-                <img src="{{ asset($article->image) }}" alt="Image de l'article" >
-            @endif
-            <p><strong>Caractéristique :</strong> {{$article->caracteristique ?? ''}}</p>
-            <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
-            <div>
-                <strong>Contenu :</strong> {!! nl2br(e($article->texte ?? '')) !!}
-            </div>
+            <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
 
-            @if(!empty($article->media))
-                <p><strong>Audio :</strong></p>
-                <audio controls preload="none">
-                    <source src="{{ asset($article->media) }}">
-                    Votre navigateur ne supporte pas l'élément audio.
-                </audio>
+            {{-- Image --}}
+            @if(!empty($article->image))
+                <div>
+                    {{-- On vérifie si le chemin commence par '/' (donc c'est un Seeder) ou non (donc c'est un Upload), sans ça ça ne peut absolument pas fonctionner j'ai l'impression d'avoir tout essayé x) --}}
+                    <img src="{{ str_starts_with($article->image, '/') ? asset($article->image) : asset('storage/' . $article->image) }}" alt="{{ $article->titre }}">
+                </div>
             @endif
-            {{-- Autre --}}
+
+            {{-- Lecteur Audio --}}
+            @if(!empty($article->media))
+                <div>
+                    <p>Audio :</p>
+                    <audio controls>
+                        {{-- Même logique donc --}}
+                        <source src="{{ str_starts_with($article->media, '/') ? asset($article->media) : asset('storage/' . $article->media) }}" type="audio/mpeg">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                </div>
+            @endif
+
+            {{-- Résumé --}}
+            <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
+
+            {{-- Corps de l'article --}}
+            <div>
+                {!! nl2br(e($article->texte ?? '')) !!}
+            </div>
 
             <p>
                 <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} |
@@ -49,17 +58,5 @@
                 <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
             </p>
         </article>
-        <section>
-            <h2>Commentaires</h2>
-            @if($article->avis && $article->avis->count() > 0)
-                <div>
-                    @foreach($article->avis as $commentaire)
-                        <x-card-commentaire :commentaire="$commentaire"/>
-                    @endforeach
-                </div>
-            @else
-                <p>Aucun commentaire pour cet article.</p>
-            @endif
-        </section>
     @endsection
 </x-layout.app>
