@@ -22,7 +22,7 @@
             <p><strong>Vues :</strong> {{ $article->nb_vues ?? 0 }}</p>
             @if(!empty($article->image))
                 <p><strong>Image :</strong></p>
-                <img src="{{ asset('storage/articles' . $article->image) }}" alt="Image de l'article" >
+                <img src="{{ asset($article->image) }}" alt="Image de l'article" >
             @endif
             <p><strong>Caractéristique :</strong> {{$article->caracteristique ?? ''}}</p>
             <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
@@ -33,7 +33,7 @@
             @if(!empty($article->media))
                 <p><strong>Audio :</strong></p>
                 <audio controls preload="none">
-                    <source src="{{ asset('storage/articles' . $article->media) }}">
+                    <source src="{{ asset($article->media) }}">
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
             @endif

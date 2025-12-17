@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('media')->nullable();
 
             // $table->boolean("en_ligne"); // Suppression du doublon
-            $table->boolean('est_actif')->default(false); // On garde celui utilisé dans le Controller
+            $table->boolean('en_ligne')->default(false); // On garde celui utilisé dans le Controller
 
             $table->integer('nb_vues')->default(0);
 

@@ -20,7 +20,7 @@ class SearchController extends Controller
         $users = User::where('name', 'LIKE', "%{$query}%")->get();
 
         // 2. Recherche des Articles
-        $articles = Article::where('est_actif', true)
+        $articles = Article::where('en_ligne', true)
             ->where(function($q) use ($query) {
                 $q->where('titre', 'LIKE', "%{$query}%")
                     ->orWhere('resume', 'LIKE', "%{$query}%")
