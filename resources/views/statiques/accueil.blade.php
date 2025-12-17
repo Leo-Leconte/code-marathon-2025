@@ -9,6 +9,10 @@
         <main class="page-accueil">
             <h2 class="titre-section">Articles Populaires</h2>
 
+            <div class="etiquette-section">
+                Les articles les plus likés !
+            </div>
+
             <section class="grille-articles">
                 @forelse($articles as $article)
                     <x-card-article :article="$article" />

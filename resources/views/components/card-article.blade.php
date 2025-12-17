@@ -11,9 +11,13 @@
         </p>
 
         @if(isset($article))
-            <a class="bouton-article bouton-bleu" href="{{ route('article.show', ['article' => $article->id]) }}">
-                Lire l'article
-            </a>
+<a class="bouton-article" href="{{ route('article.show', ['article' => $article->id]) }}">
+    <i class="bx bx-chevron-right icone-fleche"></i>
+</a>
+
+
+
+
         @elseif(isset($linkUrl) && isset($linkText))
             <a class="bouton-article bouton-bleu" href="{{ $linkUrl }}">
                 {{ $linkText }}

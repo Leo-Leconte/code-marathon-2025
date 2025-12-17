@@ -17,7 +17,7 @@ class UserController extends Controller
         $user->load(['likes.rythme', 'likes.accessibilite', 'suiveurs', 'suivis']);
         $brouillons = collect();
         if (Auth::check() && Auth::id() === $user->id) {
-            $brouillons = $user->mesArticles()->where('est_actif', false)->get();
+            $brouillons = $user->mesArticles()->where('en_ligne', false)->get();
         }
         $articlesAimes = $user->likes;
         $preferences = collect();

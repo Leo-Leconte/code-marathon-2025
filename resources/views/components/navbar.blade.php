@@ -11,7 +11,10 @@
     </div>
 
     <form action="{{ route('search') }}" method="GET" class="recherche">
-        <span class="icone-recherche">🔍</span>
+<span class="icone-recherche">
+    <i class="bx bx-search"></i>
+</span>
+
         <input type="text" name="q" placeholder="Recherche...">
     </form>
 
