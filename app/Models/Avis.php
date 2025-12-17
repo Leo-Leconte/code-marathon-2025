@@ -20,3 +20,4 @@ class Avis extends Model
     }
 
 }
+
