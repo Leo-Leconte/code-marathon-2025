@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>{{ isset($title) ? $title : "Marathon du Web" }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="ressources/css/style.css">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100">
 
