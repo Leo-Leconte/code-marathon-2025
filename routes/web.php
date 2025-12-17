@@ -36,6 +36,19 @@ Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
 
 // Route Article (Temporaire via Closure)
 Route::get('/article/{article}', function (Article $article) {
+    // Charger les commentaires et leur auteur pour éviter tout problème d'accès aux relations
+    $article->load('avis.user');
+
+    // Incrémenter le compteur de vues une seule fois par session pour cet article
+    $viewed = session()->get('viewed_articles', []);
+    if (!in_array($article->id, $viewed)) {
+        $article->increment('nb_vues');
+        // rafraîchir le modèle pour que la vue reçoive la valeur à jour
+        $article->refresh();
+        $viewed[] = $article->id;
+        session()->put('viewed_articles', $viewed);
+    }
+
     return view('articles.show', ['article' => $article]);
 })->name('article.show');
 
