@@ -58,5 +58,20 @@
                 <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
             </p>
         </article>
+        <section>
+            <h2>Commentaires</h2>
+            @if($article->avis && $article->avis->count() > 0)
+                <div>
+                    @foreach($article->avis as $commentaire)
+                        <x-card-commentaire :commentaire="$commentaire"/>
+                    @endforeach
+                </div>
+            @else
+                <p>Aucun commentaire pour cet article.</p>
+            @endif
+        </section>
+
+        <x-card-like-button :article="$article" />
+
     @endsection
 </x-layout.app>
