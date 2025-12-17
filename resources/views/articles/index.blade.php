@@ -1,6 +1,7 @@
 <x-layout.app title="Liste des articles">
     @section('contenu')
-    <h1>Liste des articles</h1>
+        <a href="{{ route('articles.create') }}">Créer un article</a>
+        <h1>Liste des articles</h1>
 
     <div>
         @forelse($articles as $article)
