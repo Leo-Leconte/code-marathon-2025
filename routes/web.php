@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserController;
-
+use App\Models\User;
+use App\Models\Article; // <--- AJOUT IMPORTANT
+use App\Http\Controllers\UserController; // <--- AJOUT IMPORTANT
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,11 +21,15 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+// Routes Utilisateur
 Route::get('/user/{user}', [UserController::class, 'show'])->name('user.show');
 
 Route::post('/user/{user}/follow', [UserController::class, 'toggleFollow'])
     ->name('user.follow')
     ->middleware('auth');
-Route::get('/article', function () {
-    return view('articles.show');
-})->name("article");
+
+// Route Article (Temporaire via Closure)
+Route::get('/article/{article}', function (Article $article) {
+    // Assure-toi que la vue 'articles.show' existe
+    return view('articles.show', ['article' => $article]);
+})->name('article.show');

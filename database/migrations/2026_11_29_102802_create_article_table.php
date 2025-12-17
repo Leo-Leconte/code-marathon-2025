@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('articles', function (Blueprint $table) {
@@ -16,31 +13,28 @@ return new class extends Migration
             $table->string('titre');
             $table->text('resume');
             $table->text('texte');
-            $table->string('image');
-            $table->string('media');
-	        $table->boolean("en_ligne");
+            $table->string('image')->nullable(); // Mieux vaut nullable si pas d'image
+            $table->string('media')->nullable();
+
+            // $table->boolean("en_ligne"); // Suppression du doublon
+            $table->boolean('est_actif')->default(false); // On garde celui utilisé dans le Controller
+
             $table->integer('nb_vues')->default(0);
-            $table->foreignIdFor(\App\Models\User::class)->constrained()
-                ->onUpdate('cascade')
-                ->onDelete('cascade');
-            $table->foreignIdFor(\App\Models\Rythme::class)->constrained()
-                ->onUpdate('cascade')
-                ->onDelete('cascade');
-            $table->foreignIdFor(\App\Models\Accessibilite::class)->constrained()
-                ->onUpdate('cascade')
-                ->onDelete('cascade');
-            $table->foreignIdFor(\App\Models\Conclusion::class)->constrained()
-                ->onUpdate('cascade')
-                ->onDelete('cascade');
+
+            // Clés étrangères
+            $table->foreignIdFor(\App\Models\User::class)->constrained()->onDelete('cascade');
+
+            // Vérifie que ces modèles existent bien, sinon commente ces lignes pour l'instant
+            $table->foreignIdFor(\App\Models\Rythme::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(\App\Models\Accessibilite::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(\App\Models\Conclusion::class)->constrained()->onDelete('cascade');
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('article');
+        Schema::dropIfExists('articles'); // CORRECTION : 'articles' avec un 's'
     }
 };

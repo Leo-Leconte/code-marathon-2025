@@ -8,37 +8,40 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
-    /**
-     * Affiche le profil d'un utilisateur (Ticket 9)
-     */
     public function show(User $user)
     {
-        // 1. Eager Loading : On charge les relations pour éviter de faire 50 requêtes SQL
-        // Note: Assure-toi que dans ton modèle Article, la relation s'appelle bien 'caracteristiques'
+        // 1. Chargement des relations
+        // Note: Assure-toi que dans Article.php tu as bien une méthode 'caracteristiques()'
         $user->load(['likes.caracteristiques', 'suiveurs', 'suivis']);
 
-        // 2. Récupérer les articles aimés (demandé dans le ticket)
-        $articlesAimes = $user->likes;
+        // 2. Gestion des BROUILLONS (Ticket Page Personnelle)
+        $brouillons = collect();
 
-        // 3. Calculer les préférences (Rythmes et ambiances)
-        // On parcourt les articles aimés et on récupère leurs caractéristiques
+        if (Auth::check() && Auth::id() === $user->id) {
+            // Utilise 'est_actif' comme défini dans la migration
+            $brouillons = $user->mesArticles()->where('est_actif', false)->get();
+        }
+
+        // 3. Calcul des préférences
+        $articlesAimes = $user->likes;
         $preferences = collect();
+
         foreach ($articlesAimes as $article) {
-            foreach ($article->caracteristiques as $caracteristique) {
-                $preferences->push($caracteristique);
+            // Si l'article n'a pas de caractéristiques, ça évite le crash
+            if($article->caracteristiques) {
+                foreach ($article->caracteristiques as $caracteristique) {
+                    $preferences->push($caracteristique);
+                }
             }
         }
-        // On enlève les doublons (pour ne pas afficher 10 fois "Rock")
         $preferences = $preferences->unique('id');
 
-        // 4. Compteurs pour les stats
+        // 4. Stats
         $nbSuiveurs = $user->suiveurs->count();
         $nbSuivis = $user->suivis->count();
 
-        // 5. Gestion du bouton "Suivre"
         $estDejaSuivi = false;
         if (Auth::check()) {
-            // Est-ce que MOI (connecté) je suis dans la liste des suiveurs de cet utilisateur ?
             $estDejaSuivi = $user->suiveurs->contains(Auth::id());
         }
 
@@ -48,27 +51,22 @@ class UserController extends Controller
             'preferences',
             'nbSuiveurs',
             'nbSuivis',
-            'estDejaSuivi'
+            'estDejaSuivi',
+            'brouillons'
         ));
     }
 
-    /**
-     * Permet de suivre ou ne plus suivre un utilisateur
-     */
+    // AJOUT DE LA MÉTHODE MANQUANTE
     public function toggleFollow(User $user)
     {
         $currentUser = Auth::user();
 
-        // Sécurité : on ne peut pas se suivre soi-même
         if ($currentUser->id === $user->id) {
-            return back()->with('error', 'Vous ne pouvez pas vous suivre vous-même.');
+            return back();
         }
 
-        // La méthode toggle() : 
-        // - Si la relation existe, elle l'enlève (Unfollow)
-        // - Si elle n'existe pas, elle la crée (Follow)
         $currentUser->suivis()->toggle($user->id);
 
-        return back(); // On recharge la page précédente
+        return back();
     }
 }
