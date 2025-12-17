@@ -1,16 +1,23 @@
-<div>
+<article class="carte-populaire">
     @if(isset($article) && !empty($article->image))
-        <img src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
+        <img class="image-article" src="{{ asset($article->image) }}" alt="{{ $article->titre }}">
     @elseif(isset($imageUrl))
-        <img src="{{ $imageUrl }}" alt="Image">
+        <img class="image-article" src="{{ $imageUrl }}" alt="Image">
     @endif
-    <div>
-        <h2>{{ $article->titre ?? ($title ?? 'Titre') }}</h2>
-        <p>{{ $article->resume ?? ($slot ?? 'Résumé absent') }}</p>
+
+    <div class="bas-carte">
+        <p class="texte-article">
+            {{ $article->titre ?? ($title ?? 'Titre') }}
+        </p>
+
         @if(isset($article))
-            <a href="{{ route('article.show', ['article' => $article->id]) }}">Lire l'article</a>
+            <a class="bouton-article bouton-bleu" href="{{ route('article.show', ['article' => $article->id]) }}">
+                Lire l'article
+            </a>
         @elseif(isset($linkUrl) && isset($linkText))
-            <a href="{{ $linkUrl }}">{{ $linkText }}</a>
+            <a class="bouton-article bouton-bleu" href="{{ $linkUrl }}">
+                {{ $linkText }}
+            </a>
         @endif
     </div>
-</div>
+</article>
