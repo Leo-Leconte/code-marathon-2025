@@ -1,11 +1,6 @@
 <x-layout.app title="Accueil">
     @section('contenu')
 
-        <a href="{{ route('articles.create') }}">Créer un nouvel article</a>
-
-        <div>
-            <h2>Découvrir un article aléatoire</h2>
-        </div>
 
         <main class="page-accueil">
             <h2 class="titre-section">Articles Populaires</h2>

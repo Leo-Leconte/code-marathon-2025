@@ -11,9 +11,9 @@
     </div>
 
     <form action="{{ route('search') }}" method="GET" class="recherche">
-        <span class="icone-recherche">🔍</span>
+        <span class="icone-recherche"></span>
         <input type="text" name="q" placeholder="Recherche...">
-    </form>
+    </form>²
 
     <div class="actions">
         @auth
