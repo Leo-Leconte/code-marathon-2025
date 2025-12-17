@@ -1,5 +1,6 @@
 <nav>
     <a href="{{route('accueil')}}">Accueil</a>
+    <a href="{{route('articles')}}">Articles</a>
     <a href="{{route('test-vite')}}">Test Vite</a>
     <a href="{{route('contact')}}">Contact</a> {{-- J'ai corrigé le lien contact aussi si la route existe --}}
 

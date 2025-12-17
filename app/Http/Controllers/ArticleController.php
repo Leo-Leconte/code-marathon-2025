@@ -15,14 +15,27 @@ class ArticleController extends Controller
     {
         $articles = Article::with('editeur')
             ->where('en_ligne', true)
-            ->inRandomOrder()
-            ->take(10)
+            ->latest()
+            ->take(6)
             ->get();
 
         return view('statiques.accueil', [
             'articles' => $articles
         ]);
     }
+
+    public function index()
+    {
+        $articles = Article::with('editeur')
+            ->where('en_ligne', true)
+            ->latest()
+            ->get();
+
+        return view('articles.index', [
+            'articles' => $articles
+        ]);
+    }
+
     public function create(){
 
         $rythmes = Rythme::all();
@@ -35,6 +48,7 @@ class ArticleController extends Controller
             'conclusions' => $conclusions
         ]);
     }
+
     public function store(Request $request){
         $validatedData = $request->validate([
             // La validation
