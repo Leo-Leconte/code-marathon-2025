@@ -1,27 +1,26 @@
 <?php
 
-use App\Http\Controllers\ArticleController;
+use App\Models\User;
+use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', [ArticleController::class, 'accueil'])
-    ->name('accueil');
-
-Route::get('/articles/{article}', [ArticleController::class, 'show'])
-    ->name('articles.show');
+Route::get('/', function () {
+    return view('welcome');
+})->name("accueil");
 
 Route::get('/contact', function () {
-    return view('statiques.contact');
+    return view('contact');
 })->name("contact");
 
 Route::get('/test-vite', function () {
-    return view('statiques.test-vite');
+    return view('test-vite');
 })->name("test-vite");
 
 Route::get('/home', function () {
-    return view('statiques.home');
+    return view('home');
 })->name("home");
 
-Route::get('/article', function () {
-    return view('articles.show');
-})->name("article");
+Route::get('/article/{article}', function (Article $article) {
+    return view('articles.show', ['article' => $article]);
+})->name('article.show');
