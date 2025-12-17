@@ -7,7 +7,6 @@
         </section>
 
         <main class="page-accueil">
-            <h2 class="titre-section">Articles Populaires</h2>
 
             <div class="etiquette-section">
                 Les articles les plus likés !
