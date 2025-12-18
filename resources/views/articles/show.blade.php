@@ -109,5 +109,24 @@
 
         <x-card-like-button :article="$article" />
 
+        <section>
+            <h3>Ajouter un commentaire</h3>
+
+            <form action="{{ route('articles.commentaires.store', $article) }}" method="POST">
+                @csrf
+
+                <textarea
+                        name="contenu"
+                        rows="4"
+                        required
+                        placeholder="Écrivez votre commentaire..."
+                ></textarea>
+
+                <button type="submit">
+                    Publier
+                </button>
+            </form>
+        </section>
+
     @endsection
 </x-layout.app>
