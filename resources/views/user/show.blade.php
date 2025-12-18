@@ -43,28 +43,22 @@
                     @endif
                 </div>
             </div>
-            <div>
-
                 @if(isset($brouillons) && $brouillons->isNotEmpty())
-                    <div>
-                        <h2>
-                            🚧 Mes articles en cours de rédaction
-                        </h2>
-                        <ul class="space-y-3">
-                            @foreach($brouillons as $brouillon)
-                                <li>
-                                    <span>
-                                        {{ $brouillon->titre ?? 'Sans titre' }}
-                                    </span>
-                                    <span>
-                                        Brouillon
-                                    </span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
 
+                    <div>
+                        <h2>Mes articles en cours de rédaction</h2>
+                        <p>
+                            Ces articles ne sont pas encore visibles par les autres utilisateurs.
+                        </p>
+
+                        <div>
+                            @foreach($brouillons as $brouillon)
+                                <x-card-article :article="$brouillon" />
+                            @endforeach
+                        </div>
+                    </div>
+
+                @endif
                 <div>
                     <h2>Articles aimés</h2>
 

@@ -13,17 +13,15 @@ return new class extends Migration
             $table->string('titre');
             $table->text('resume');
             $table->text('texte');
-            $table->string('image')->nullable(); // Mieux vaut nullable si pas d'image
+            $table->string('image')->nullable();
             $table->string('media')->nullable();
 
 
             $table->boolean('en_ligne')->default(false);
             $table->integer('nb_vues')->default(0);
 
-            // Clés étrangères
             $table->foreignIdFor(\App\Models\User::class)->constrained()->onDelete('cascade');
 
-            // Vérifie que ces modèles existent bien, sinon commente ces lignes pour l'instant
             $table->foreignIdFor(\App\Models\Rythme::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(\App\Models\Accessibilite::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(\App\Models\Conclusion::class)->constrained()->onDelete('cascade');
@@ -34,6 +32,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('articles'); // CORRECTION : 'articles' avec un 's'
+        Schema::dropIfExists('articles');
     }
 };

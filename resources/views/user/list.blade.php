@@ -5,7 +5,17 @@
         <h1>{{ $title }}</h1>
 
         <div>
-            <x-card-user :users="$users"/>
+            @if($users->isEmpty())
+                <p>La liste est vide.</p>
+            @else
+                <ul>
+                    @foreach($users as $user)
+                        <li>
+                            <x-card-user :user="$user" />
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
     </div>
 @endsection
