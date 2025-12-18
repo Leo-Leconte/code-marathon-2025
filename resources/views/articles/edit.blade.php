@@ -1,4 +1,4 @@
-<x-layout.app title="Modification en cours">
+<x-layout.app title="Modifier l'article">
 @section('contenu')
     <h1>Modifier l'article</h1>
 
@@ -101,4 +101,4 @@
         </div>
     </form>
 @endsection
-    </x-layout.app>
+</x-layout.app>

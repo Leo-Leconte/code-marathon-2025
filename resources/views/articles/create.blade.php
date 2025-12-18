@@ -1,7 +1,19 @@
-@extends('components.layout.app')
+<x-layout.app title="Créer un article">
+
 @section('contenu')
     <h1>Nouvel article</h1>
 
+    @if ($errors->any())
+        <div>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    {{-- Formulaire  --}}
     <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
@@ -46,3 +58,4 @@
         <button type="submit">Enregistrer</button>
     </form>
 @endsection
+</x-layout.app>
