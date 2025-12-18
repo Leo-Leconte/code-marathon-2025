@@ -23,10 +23,7 @@ Route::get('/test-vite', function () {
     return view('statiques.test-vite');
 })->name("test-vite");
 
-Route::get('/home', function () {
-    return view('statiques.home');
-})->name("home");
-
+Route::get('/home', [ArticleController::class, 'accueil'])->name('home');
 
 // Modif pour créer les articles
 Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
