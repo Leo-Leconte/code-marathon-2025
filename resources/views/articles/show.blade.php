@@ -144,5 +144,18 @@
             </form>
         </section>
 
+        @if(isset($articlesSimilaires) && $articlesSimilaires->count())
+            <div class="bloc-droite">
+                <h2 class="titre-bloc">Articles en rapport</h2>
+
+                <div class="liste-articles-similaires">
+                    @foreach($articlesSimilaires as $similaire)
+                        <x-card-article :article="$similaire" />
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
+
     @endsection
 </x-layout.app>
