@@ -3,13 +3,14 @@
         <article class="page-article">
             @if(!empty($article->image))
                 <div class="banniere-article">
-                    <img src="{{ asset($article->image) }}" alt="Image de l'article">
+                    {{-- Utilisation de ta logique de chemin pour la bannière --}}
+                    <img src="{{ str_starts_with($article->image, '/') ? asset($article->image) : asset('storage/' . $article->image) }}" alt="Bannière">
                 </div>
             @endif
 
             <div class="contenu-article">
                 <div class="col-gauche">
-                    {{-- Modification & supression --}}
+                    {{-- Modification & suppression --}}
                     <div class="actions-article">
                         <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
 
@@ -23,37 +24,29 @@
                     </div>
                 </div>
             </div>
+
             <hr>
 
             {{-- Titre --}}
             <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
 
             <p>
-                {{--  vue avec ou sans s --}}
                 {{ $article->nb_vues }} vue{{ $article->nb_vues > 1 ? 's' : '' }}
             </p>
-
-            {{-- Image --}}
-            @if(!empty($article->image))
-                <div>
-                    {{-- On vérifie si le chemin commence par '/' (donc c'est un Seeder) ou non (donc c'est un Upload), sans ça ça ne peut absolument pas fonctionner j'ai l'impression d'avoir tout essayé x) --}}
-                    <img src="{{ str_starts_with($article->image, '/') ? asset($article->image) : asset('storage/' . $article->image) }}" alt="{{ $article->titre }}">
-                </div>
-            @endif
 
             {{-- Lecteur Audio --}}
             @if(!empty($article->media))
                 <div>
                     @php
                         if (str_starts_with($article->media, 'http')) {
-                            $urlAudio = $article->media; // On garde l'URL donc telle quelle
+                            $urlAudio = $article->media;
                         } elseif (str_starts_with($article->media, '/')) {
-                            $urlAudio = asset($article->media); // Seeder donc local
+                            $urlAudio = asset($article->media);
                         } else {
-                            $urlAudio = asset('storage/' . $article->media); // Uploaded donc par l'utilisateur
+                            $urlAudio = asset('storage/' . $article->media);
                         }
                     @endphp
-                    <p>Audio :</p>
+                    <p><strong>Audio :</strong></p>
                     <audio controls>
                         <source src="{{ $urlAudio }}" type="audio/mpeg">
                         Votre navigateur ne supporte pas l'élément audio.
@@ -61,40 +54,45 @@
                 </div>
             @endif
 
-            {{-- Résumé --}}
-            <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
-
-            {{-- Corps de l'article --}}
-            <div>
-                {!! nl2br(e($article->texte ?? '')) !!}
+            {{-- Résumé avec Markdown --}}
+            <div class="article-resume" style="margin-top: 20px;">
+                <strong>Résumé :</strong>
+                @markdown($article->resume ?? '')
             </div>
 
-            {{-- Rythme--}}
-            <div class="caracteristiques">
+            {{-- Corps de l'article avec Markdown --}}
+            <div class="article-body" style="margin-top: 20px;">
+                @markdown($article->texte ?? '')
+            </div>
 
-                <p>Rythme :</p>
+            {{-- Caractéristiques --}}
+            <div class="caracteristiques" style="margin-top: 30px; border-top: 1px solid #eee; pt-4">
+                <p><strong>Rythme :</strong></p>
                 <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
-                    <x-caracteristique-badge :article="$article" key="rythme.texte"/>
+                    <x-caracteristique-badge :article="$article" key="rythme.nom"/>
                 </a>
 
-                <p>Accessibilité :</p>
+                <p><strong>Accessibilité :</strong></p>
                 <a href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
-                    <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
+                    <x-caracteristique-badge :article="$article" key="accessibilite.nom"/>
                 </a>
 
-                <p>Conclusion :</p>
+                <p><strong>Conclusion :</strong></p>
                 <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
-                    <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+                    <x-caracteristique-badge :article="$article" key="conclusion.nom"/>
                 </a>
             </div>
 
-            <p>Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
+            <p style="margin-top: 20px;">Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
 
             <p>
                 <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
             </p>
         </article>
-        <section>
+
+        <x-card-like-button :article="$article" />
+
+        <section class="commentaires-section" style="margin-top: 50px;">
             <h2>Commentaires</h2>
             @if($article->avis && $article->avis->count() > 0)
                 <div>
@@ -107,26 +105,22 @@
             @endif
         </section>
 
-        <x-card-like-button :article="$article" />
-
-        <section>
+        <section class="add-comment" style="margin-top: 30px;">
             <h3>Ajouter un commentaire</h3>
-
             <form action="{{ route('articles.commentaires.store', $article) }}" method="POST">
                 @csrf
-
                 <textarea
                         name="contenu"
                         rows="4"
                         required
-                        placeholder="Écrivez votre commentaire..."
+                        placeholder="Écrivez votre commentaire (Markdown supporté)..."
+                        style="width: 100%; border: 1px solid #ccc; padding: 10px;"
                 ></textarea>
-
-                <button type="submit">
+                <br>
+                <button type="submit" style="margin-top: 10px; padding: 10px 20px; background-color: #3490dc; color: white; border: none; border-radius: 4px; cursor: pointer;">
                     Publier
                 </button>
             </form>
         </section>
-
     @endsection
 </x-layout.app>
