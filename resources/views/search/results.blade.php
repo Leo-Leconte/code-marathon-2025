@@ -1,4 +1,4 @@
-@extends('components.layout.app')
+<x-layout.app title="Résultats de recherche pour '{{ $query }}'">
 
 @section('contenu')
     <div class="container mx-auto px-4 py-8">
@@ -63,3 +63,4 @@
         </div>
     </div>
 @endsection
+</x-layout.app>

@@ -1,5 +1,4 @@
-@extends("components.layout.app")
-
+<x-layout.app title="Connexion">
 @section('contenu')
 
 <div class="page-connexion">
@@ -31,7 +30,7 @@
             Se connecter
         </button>
     </form>
-
 </div>
 
 @endsection
+</x-layout.app>
