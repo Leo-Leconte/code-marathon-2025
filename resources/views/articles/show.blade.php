@@ -1,7 +1,7 @@
 <x-layout.app :title="$article->titre ?? 'Article'">
     @section('contenu')
         <article>
-            {{-- Modification & suppression --}}
+            {{-- Modification & supression --}}
             <div>
                 <a href="{{ route('articles.edit', ['article' => $article->id]) }}">Modifier</a>
 
