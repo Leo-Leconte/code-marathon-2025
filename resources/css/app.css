@@ -621,10 +621,11 @@ a {
 
 .banniere-article {
     width: 100%;
-    height: 260px;
+    height: 400px;
     overflow: hidden;
     background: #000;
 }
+
 
 .banniere-article img {
     width: 100%;
@@ -925,4 +926,253 @@ a {
     background: #e5bf20;
     transform: translateX(-7px);
     box-shadow: 0 0 0 4px rgba(229, 191, 32, 0.15);
+}
+
+/* page create article */
+.page-create-article {
+    padding: 30px 60px 70px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.titre-create {
+    margin: 0 0 26px 0;
+    font-size: 28px;
+    font-weight: 900;
+    color: #e5bf20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.titre-create i {
+    font-size: 30px;
+}
+
+.form-create {
+    width: 100%;
+}
+
+.create-grille {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.create-gauche {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.create-droite {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.bloc-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-create {
+    font-size: 13px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label-create i {
+    font-size: 18px;
+    color: #e5bf20;
+}
+
+.input-create {
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 191, 32, 0.55);
+    background: transparent;
+    color: white;
+    padding: 0 14px;
+    font-size: 13px;
+    outline: none;
+}
+
+.input-create::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+}
+
+.textarea-create {
+    min-height: 280px;
+    border-radius: 14px;
+    border: 1px solid rgba(229, 191, 32, 0.55);
+    background: transparent;
+    color: white;
+    padding: 12px 14px;
+    font-size: 13px;
+    outline: none;
+    resize: none;
+}
+
+.textarea-create::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+}
+
+.create-boutons {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-create {
+    border: none;
+    cursor: pointer;
+    background-color: #e5bf20;
+    color: #01021f;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-create:hover {
+    opacity: 0.9;
+}
+
+.btn-annuler {
+    border: 1px solid rgba(229, 191, 32, 0.65);
+    color: #e5bf20;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-annuler:hover {
+    opacity: 0.9;
+}
+
+/* upload */
+.bloc-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-box {
+    height: 120px;
+    border-radius: 12px;
+    border: 2px dashed rgba(229, 191, 32, 0.65);
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    cursor: pointer;
+    padding: 12px 18px;
+}
+
+.upload-son {
+    height: 78px;
+}
+
+.upload-icone i {
+    font-size: 40px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.upload-texte {
+    text-align: center;
+}
+
+.upload-titre {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 900;
+    color: #e5bf20;
+}
+
+.upload-sous {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.input-file {
+    display: none;
+}
+
+/* select */
+.select-create {
+    position: relative;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 191, 32, 0.55);
+    overflow: hidden;
+}
+
+.select-create-input {
+    width: 100%;
+    height: 38px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 0 42px 0 14px;
+    font-size: 13px;
+    appearance: none;
+}
+
+.select-create-input option {
+    background: #01021f;
+    color: white;
+}
+
+.fleche-select {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.check-create {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.check-create input {
+    width: 16px;
+    height: 16px;
+    accent-color: #e5bf20;
+}
+
+.check-create i {
+    font-size: 18px;
+    color: #e5bf20;
+    margin-right: 6px;
 }
