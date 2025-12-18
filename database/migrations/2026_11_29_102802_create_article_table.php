@@ -20,10 +20,8 @@ return new class extends Migration
             $table->boolean('en_ligne')->default(false);
             $table->integer('nb_vues')->default(0);
 
-            // Clés étrangères
             $table->foreignIdFor(\App\Models\User::class)->constrained()->onDelete('cascade');
 
-            // Vérifie que ces modèles existent bien, sinon commente ces lignes pour l'instant
             $table->foreignIdFor(\App\Models\Rythme::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(\App\Models\Accessibilite::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(\App\Models\Conclusion::class)->constrained()->onDelete('cascade');
