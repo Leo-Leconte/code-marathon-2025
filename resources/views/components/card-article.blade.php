@@ -24,6 +24,17 @@
                 <p style="margin:0; opacity: 0.8;">
                     {{ Str::limit($article->resume ?? ($slot ?? 'Résumé absent'), 40) }}
                 </p>
+                <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="rythme.texte"/>
+                </a>
+
+                <a href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
+                </a>
+
+                <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+                </a>
                 {{-- Rythme et Accessibilité --}}
                 <small style="display:block; margin-top:5px; font-size:10px;">
                     {{ $article->rythme->nom ?? '' }} | {{ $article->accessibilite->nom ?? '' }}

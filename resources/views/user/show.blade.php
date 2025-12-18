@@ -56,6 +56,7 @@
                     @else
                         <div class="liste-lignes">
                             @foreach($articlesAimes as $article)
+                            <x-card-article :article="$article" />
                                 <a class="ligne-article" href="{{ route('article.show', $article->id) }}">
                                     <div class="mini-image">
                                         @if($article->image)

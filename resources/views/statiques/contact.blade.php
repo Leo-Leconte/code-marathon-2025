@@ -6,7 +6,12 @@
     <h1 class="titre-contact">Nous contacter</h1>
     <div class="page-contact-container">
 
-
+        <div class="form-card">
+            @if(session('success'))
+                <div style="background-color: #10b981; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold;">
+                    {{ session('success') }}
+                </div>
+            @endif
     <div class="grille-contact">
 
         <form class="carte-contact" action="{{ route('contact') }}" method="POST">
@@ -65,5 +70,7 @@
         </div>
 
     </div>
+</div>
+
 @endsection
 </x-layout.app>

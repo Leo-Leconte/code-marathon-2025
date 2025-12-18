@@ -21,5 +21,10 @@
             </section>
         </main>
 
+        <style>
+            .banniere-accueil {
+                background-image: url('{{Vite::asset('resources/images/banner.jpg')}}');
+            }
+        </style>
     @endsection
 </x-layout.app>

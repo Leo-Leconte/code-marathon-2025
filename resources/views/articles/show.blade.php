@@ -19,8 +19,14 @@
                             <button type="submit" class="btn-supprimer">Supprimer</button>
                         </form>
                     </div>
-
+                </div>
+            </div>
                     <h1 class="titre-article">{{ $article->titre ?? 'Titre manquant' }}</h1>
+
+            <p>
+                {{--  vue avec ou sans s --}}
+                {{ $article->nb_vues }} vue{{ $article->nb_vues > 1 ? 's' : '' }}
+            </p>
 
                     @if(!empty($article->resume))
                         <p class="sous-titre-article">{{ $article->resume }}</p>
@@ -68,29 +74,45 @@
                         {!! nl2br(e($article->texte ?? '')) !!}
                     </div>
 
-                    <p class="infos-article">
-                        Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}
-                    </p>
+            {{-- Rythme--}}
+            <div class="caracteristiques">
 
-                    <a class="retour-accueil" href="{{ route('accueil') }}">← Retour à l'accueil</a>
-                </div>
+                <p>Rythme :</p>
+                <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="rythme.texte"/>
+                </a>
 
-                <div class="col-droite">
-                    <div class="bloc-droite">
-                        <h2 class="titre-bloc">Commentaires</h2>
+                <p>Accessibilité :</p>
+                <a href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
+                </a>
 
-                        @if($article->avis && $article->avis->count() > 0)
-                            <div class="liste-commentaires">
-                                @foreach($article->avis as $commentaire)
-                                    <x-card-commentaire :commentaire="$commentaire" />
-                                @endforeach
-                            </div>
-                        @else
-                            <p class="texte-vide">Aucun commentaire pour cet article.</p>
-                        @endif
-                    </div>
-                </div>
+                <p>Conclusion :</p>
+                <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+                </a>
             </div>
-        </div>
+
+            <p>Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
+
+            <p>
+                <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
+            </p>
+        </article>
+        <section>
+            <h2>Commentaires</h2>
+            @if($article->avis && $article->avis->count() > 0)
+                <div>
+                    @foreach($article->avis as $commentaire)
+                        <x-card-commentaire :commentaire="$commentaire"/>
+                    @endforeach
+                </div>
+            @else
+                <p>Aucun commentaire pour cet article.</p>
+            @endif
+        </section>
+
+        <x-card-like-button :article="$article" />
+
     @endsection
 </x-layout.app>
