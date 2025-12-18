@@ -1,4 +1,4 @@
-@extends('components.layout.app')
+<x-layout.app title="Créer un article">
 
 @section('contenu')
     <h1>Nouvel article</h1>
@@ -58,3 +58,4 @@
         <button type="submit">Enregistrer</button>
     </form>
 @endsection
+</x-layout.app>
