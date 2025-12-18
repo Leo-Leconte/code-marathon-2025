@@ -112,8 +112,7 @@
                                             {{ $article->titre }}
                                         </a>
                                         <p class="text-sm text-gray-500">
-                                            {{ Str::limit($article->resume, 60) }}
-                                        </p>
+                                            @markdown(Str::limit($article->resume, 60))                                        </p>
                                     </div>
                                 </div>
                             @endforeach

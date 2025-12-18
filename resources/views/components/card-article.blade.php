@@ -7,8 +7,9 @@
         @endif
         <div>
             <h2>{{ $article->titre ?? ($title ?? 'Titre') }}</h2>
-            <p>{{ $article->resume ?? ($slot ?? 'Résumé absent') }}</p>
-
+            <div class="card-resume">
+                @markdown($article->resume ?? ($slot ?? 'Résumé absent'))
+            </div>
             @if(isset($article))
                 <a href="{{ route('article.show', ['article' => $article->id]) }}">Lire l'article</a>
             @elseif(isset($linkUrl) && isset($linkText))

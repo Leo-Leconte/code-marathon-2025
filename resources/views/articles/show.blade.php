@@ -24,9 +24,15 @@
                 <img src="{{ asset('storage/articles' . $article->image) }}" alt="Image de l'article" >
             @endif
             <p><strong>Caractéristique :</strong> {{$article->caracteristique ?? ''}}</p>
-            <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
+
+            {{-- Résumé --}}
+            <p><strong>Résumé :</strong></p>
+            <div>@markdown($article->resume ?? '')</div>
+
+            {{-- Contenu (CORRIGÉ ICI) --}}
             <div>
-                <strong>Contenu :</strong> {!! nl2br(e($article->texte ?? '')) !!}
+                <strong>Contenu :</strong>
+                @markdown($article->texte ?? '')
             </div>
 
             @if(!empty($article->media))
@@ -36,7 +42,6 @@
                     Votre navigateur ne supporte pas l'élément audio.
                 </audio>
             @endif
-            {{-- Autre --}}
 
             <p>
                 <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} |
@@ -49,6 +54,7 @@
                 <a href="{{ route('accueil') }}">← Retour à l'accueil</a>
             </p>
         </article>
+
         <section>
             <h2>Commentaires</h2>
             @if($article->avis && $article->avis->count() > 0)
