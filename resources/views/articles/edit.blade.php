@@ -91,19 +91,6 @@
             @endif
             <input type="file" name="media" accept="audio/*">
         </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
                     <div class="bloc-champ">
                         <p class="label-create">Rythme :</p>
                         <div class="select-create">
