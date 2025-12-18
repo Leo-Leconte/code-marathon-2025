@@ -13,7 +13,6 @@
             <img src="{{ $imageUrl }}" alt="Image" class="image-article">
         @endif
 
-        {{-- 3. On ajoute 'bas-carte' ici --}}
         <div class="bas-carte">
 
             {{-- 4. IMPORTANT : On doit grouper le H2 et le P dans 'texte-article'
@@ -29,9 +28,10 @@
 
             {{-- 5. On ajoute les classes du bouton sur les liens --}}
             @if(isset($article))
-                <a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article bouton-bleu">
-                    Lire
-                </a>
+<a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article">
+    <i class="bx bx-right-arrow-alt icone-fleche"></i>
+</a>
+
             @elseif(isset($linkUrl) && isset($linkText))
                 <a href="{{ $linkUrl }}" class="bouton-article bouton-bleu">
                     {{ $linkText }}
