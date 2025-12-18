@@ -15,6 +15,11 @@
                     <p>Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
                 </div>
 
+                {{-- Bio avec MARKDOWN donc --}}
+                <div class="user-bio">
+                    @markdown($user->bio ?? 'Cet utilisateur n\'a pas encore rédigé de bio.')
+                </div>
+
                 <x-follow-button :user="$user" :estDejaSuivi="$estDejaSuivi"/>
             </div>
 

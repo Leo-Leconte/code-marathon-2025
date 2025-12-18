@@ -21,9 +21,9 @@
                     {{ $article->titre ?? ($title ?? 'Titre') }}
                 </h2>
                 {{-- Résumé --}}
-                <p style="margin:0; opacity: 0.8;">
-                    {{ Str::limit($article->resume ?? ($slot ?? 'Résumé absent'), 40) }}
-                </p>
+                <div>
+                    @markdown(Str::limit($article->resume ?? ($slot ?? 'Résumé absent'), 40))
+                </div>
                 {{-- Rythme et Accessibilité --}}
                 <small style="display:block; margin-top:5px; font-size:10px;">
                     {{ $article->rythme->nom ?? '' }} | {{ $article->accessibilite->nom ?? '' }}
@@ -31,9 +31,9 @@
             </div>
 
             @if(isset($article))
-<a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article">
-    <i class="bx bx-right-arrow-alt icone-fleche"></i>
-</a>
+                <a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article">
+                    <i class="bx bx-right-arrow-alt icone-fleche"></i>
+                </a>
 
             @elseif(isset($linkUrl) && isset($linkText))
                 <a href="{{ $linkUrl }}" class="bouton-article bouton-bleu">
