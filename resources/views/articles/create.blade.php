@@ -1,7 +1,11 @@
 <x-layout.app title="Créer un article">
 
 @section('contenu')
-    <h1>Nouvel article</h1>
+    <div class="page-create-article">
+        <h1 class="titre-create">
+            <i class='bx bx-edit'></i>
+            Nouvel article
+        </h1>
 
     @if ($errors->any())
         <div>
@@ -17,45 +21,138 @@
     <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
-        <p>Titre : <input type="text" name="titre" required></p>
+            <div class="create-grille">
+                {{-- Colonne gauche --}}
+                <div class="create-gauche">
+                    <div class="bloc-champ">
+                        <label class="label-create" for="titre">
+                            <i class='bx bx-text'></i>
+                            Titre de l'article
+                        </label>
+                        <input class="input-create" type="text" id="titre" name="titre" placeholder="Titre de l'article" required>
+                    </div>
 
-        <p>Résumé : <br>
-            <textarea name="resume" required></textarea></p>
+                    <div class="bloc-champ">
+                        <label class="label-create" for="resume">
+                            <i class='bx bx-align-left'></i>
+                            Résumé
+                        </label>
+                        <input class="input-create" type="text" id="resume" name="resume" placeholder="Résumé" required>
+                    </div>
 
-        <p>Texte : <br>
-            <textarea name="texte" required></textarea></p>
+                    <div class="bloc-champ">
+                        <label class="label-create" for="texte">
+                            <i class='bx bx-notepad'></i>
+                            Texte de l'article
+                        </label>
+                        <textarea class="textarea-create" id="texte" name="texte" placeholder="Texte de l'article" required></textarea>
+                    </div>
 
-        <p>Image : <input type="file" name="image" required></p>
+                    <div class="create-boutons">
+                        <button class="btn-create" type="submit">
+                            <i class='bx bx-save'></i>
+                            Créer l'album
+                        </button>
 
-        <p>Son (Média) : <input type="file" name="media" required></p>
+                        <a class="btn-annuler" href="{{ route('accueil') }}">
+                            <i class='bx bx-x'></i>
+                            Annuler
+                        </a>
+                    </div>
+                </div>
 
-        <p>Rythme :
-            <select name="rythme_id" required>
-                @foreach($rythmes as $rythme)
-                    <option value="{{ $rythme->id }}">{{ $rythme->nom }}</option>
-                @endforeach
-            </select>
-        </p>
+                {{-- Colonne droite --}}
+                <div class="create-droite">
+                    <div class="bloc-upload">
+                        <label class="upload-box" for="image">
+                            <div class="upload-icone">
+                                <i class='bx bx-image'></i>
+                            </div>
+                            <div class="upload-texte">
+                                <p class="upload-titre">Glisser et déposer</p>
+                                <p class="upload-sous">ou cliquer pour uploader</p>
+                            </div>
+                        </label>
+                        <input class="input-file" type="file" id="image" name="image" accept="image/*" required>
+                    </div>
 
-        <p>Accessibilité :
-            <select name="accessibilite_id" required>
-                @foreach($accessibilites as $acc)
-                    <option value="{{ $acc->id }}">{{ $acc->nom }}</option>
-                @endforeach
-            </select>
-        </p>
+                    <div class="bloc-upload">
+                        <label class="upload-box upload-son" for="media">
+                            <div class="upload-icone">
+                                <i class='bx bx-music'></i>
+                            </div>
+                            <div class="upload-texte">
+                                <p class="upload-titre">Média Son (MP3 / WAV)</p>
+                                <p class="upload-sous">Glisser et déposer ou cliquer pour uploader</p>
+                            </div>
+                        </label>
+                        <input class="input-file" type="file" id="media" name="media" accept="audio/*" required>
+                    </div>
 
-        <p>Conclusion :
-            <select name="conclusion_id" required>
-                @foreach($conclusions as $concl)
-                    <option value="{{ $concl->id }}">{{ $concl->nom }}</option>
-                @endforeach
-            </select>
-        </p>
+                    <div class="bloc-champ">
+                        <label class="label-create" for="rythme_id">
+                            <i class='bx bx-pulse'></i>
+                            Rythme
+                        </label>
+                        <div class="select-create">
+                            <select class="select-create-input" id="rythme_id" name="rythme_id" required>
+                                <option value="" selected disabled>Rythme</option>
+                                @foreach($rythmes as $rythme)
+                                    <option value="{{ $rythme->id }}">{{ $rythme->nom }}</option>
+                                @endforeach
+                            </select>
+                            <span class="fleche-select">
+                                <i class='bx bx-chevron-down'></i>
+                            </span>
+                        </div>
+                    </div>
 
-        <p><input type="checkbox" name="en_ligne" value="1"> Activer (en ligne)</p>
+                    <div class="bloc-champ">
+                        <label class="label-create" for="accessibilite_id">
+                            <i class='bx bx-headphone'></i>
+                            Accessibilité
+                        </label>
+                        <div class="select-create">
+                            <select class="select-create-input" id="accessibilite_id" name="accessibilite_id" required>
+                                <option value="" selected disabled>Accessibilité</option>
+                                @foreach($accessibilites as $acc)
+                                    <option value="{{ $acc->id }}">{{ $acc->nom }}</option>
+                                @endforeach
+                            </select>
+                            <span class="fleche-select">
+                                <i class='bx bx-chevron-down'></i>
+                            </span>
+                        </div>
+                    </div>
 
-        <button type="submit">Enregistrer</button>
-    </form>
+                    <div class="bloc-champ">
+                        <label class="label-create" for="conclusion_id">
+                            <i class='bx bx-check-circle'></i>
+                            Conclusion
+                        </label>
+                        <div class="select-create">
+                            <select class="select-create-input" id="conclusion_id" name="conclusion_id" required>
+                                <option value="" selected disabled>Conclusion</option>
+                                @foreach($conclusions as $concl)
+                                    <option value="{{ $concl->id }}">{{ $concl->nom }}</option>
+                                @endforeach
+                            </select>
+                            <span class="fleche-select">
+                                <i class='bx bx-chevron-down'></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <label class="check-create">
+                        <input type="checkbox" name="en_ligne" value="1">
+                        <span>
+                            <i class='bx bx-world'></i>
+                            Activer (en ligne)
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
 @endsection
 </x-layout.app>
