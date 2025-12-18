@@ -55,10 +55,12 @@
                 {!! nl2br(e($article->texte ?? '')) !!}
             </div>
 
-            <p>
-                <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} |
-                <strong>Accessibilité :</strong> {{ $article->accessibilite->nom ?? 'Non défini' }}
-            </p>
+            {{-- Rythme--}}
+            <div class="caracteristiques">
+                <p>Rythme :</p> <x-caracteristique-badge :article="$article" key="rythme.texte"/>
+                <p>Accessibilité :</p> <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
+                <p>Conclusion :</p> <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+            </div>
 
             <p>Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
 
