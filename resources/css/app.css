@@ -7,7 +7,7 @@
 body {
     margin: 0;
     background-color: #01021f;
-    color: white;
+    color: #faf7d0;
 }
 
 a {
@@ -19,7 +19,7 @@ a {
     align-items: center;
     padding: 18px 50px;
     background-color: #01021f;
-    color: white;
+    color: #faf7d0;
 }
 
 .logo {
@@ -44,7 +44,7 @@ a {
 
 .liens a {
     text-decoration: none;
-    color: white;
+    color: #faf7d0;
     font-size: 14px;
     font-weight: 600;
 }
@@ -76,7 +76,7 @@ a {
     border: none;
     outline: none;
     background: transparent;
-    color: white;
+    color: #faf7d0;
     font-size: 14px;
 }
 
@@ -175,7 +175,7 @@ a {
 
 .titre-section {
     text-align: center;
-    color: white;
+    color: #faf7d0;
     font-size: 26px;
     margin: 40px 0 35px 0;
     font-weight: 700;
@@ -248,7 +248,7 @@ a {
 .texte-article {
     margin: 0;
     padding: 16px 18px;
-    color: white;
+    color: #faf7d0;
     font-size: 12px;
     line-height: 1.3;
     flex: 1;
@@ -268,7 +268,7 @@ a {
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    color: white;
+    color: #faf7d0;
     flex: 0 0 86px;
 }
 
@@ -342,7 +342,7 @@ a {
     background: transparent;
     border: none;
     outline: none;
-    color: white;
+    color: #faf7d0;
     font-size: 14px;
 }
 
@@ -439,6 +439,7 @@ a {
     font-weight: 700;
     text-decoration: none;
     display: inline-block;
+    margin: 22px 0 16px 0;
 }
 
 .bouton-ajout-article:hover {
@@ -481,8 +482,7 @@ a {
 }
 
 .pied-gauche a {
-    color: white;
-    font-size: 20px;
+    color: #faf7d0: font-size: 20px;
     text-decoration: none;
 }
 
@@ -497,7 +497,7 @@ a {
 }
 
 .pied-centre a {
-    color: white;
+    color: #faf7d0;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -559,7 +559,7 @@ a {
     border-radius: 22px;
     padding: 14px 16px;
     background: transparent;
-    color: white;
+    color: #faf7d0;
     font-size: 14px;
     outline: none;
     width: 100%;
@@ -572,7 +572,7 @@ a {
     background: transparent;
     border: none;
     outline: none;
-    color: white;
+    color: #faf7d0;
     font-size: 14px;
 }
 
@@ -581,7 +581,7 @@ a {
     background: transparent;
     border: none;
     outline: none;
-    color: white;
+    color: #faf7d0;
     font-size: 14px;
     appearance: none;
 }
@@ -622,7 +622,7 @@ a {
 }
 
 .texte-info {
-    color: white;
+    color: #faf7d0;
     font-weight: 600;
 }
 
@@ -884,7 +884,7 @@ a {
     bottom: 10px;
     font-size: 12px;
     font-weight: 900;
-    color: white;
+    color: #faf7d0;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
@@ -1029,7 +1029,7 @@ a {
     border-radius: 999px;
     border: 1px solid rgba(229, 191, 32, 0.55);
     background: transparent;
-    color: white;
+    color: #faf7d0;
     padding: 0 14px;
     font-size: 13px;
     outline: none;
@@ -1045,7 +1045,7 @@ a {
     border-radius: 14px;
     border: 1px solid rgba(229, 191, 32, 0.55);
     background: transparent;
-    color: white;
+    color: #faf7d0;
     padding: 12px 14px;
     font-size: 13px;
     outline: none;
@@ -1164,7 +1164,7 @@ a {
     background: transparent;
     border: none;
     outline: none;
-    color: white;
+    color: #faf7d0;
     padding: 0 42px 0 14px;
     font-size: 13px;
     appearance: none;
@@ -1172,7 +1172,7 @@ a {
 
 .select-create-input option {
     background: #01021f;
-    color: white;
+    color: #faf7d0;
 }
 
 .fleche-select {
@@ -1263,7 +1263,7 @@ a {
 }
 
 .reaction:hover {
-    color: white;
+    color: #faf7d0;
 }
 
 .reaction.neutre {
@@ -1564,7 +1564,7 @@ a {
     text-align: center;
     font-size: 11px;
     font-weight: 900;
-    color: white;
+    color: #faf7d0;
 }
 
 .profil-actions {
@@ -1686,7 +1686,7 @@ a {
     border-radius: 999px;
     border: 1px solid rgba(229, 191, 32, 0.55);
     background: transparent;
-    color: white;
+    color: #faf7d0;
     padding: 0 14px;
     font-size: 13px;
     outline: none;
@@ -1750,7 +1750,7 @@ a {
 }
 
 .upload-titre {
-    color: white;
+    color: #faf7d0;
 }
 
 .upload-sous {
@@ -1993,10 +1993,6 @@ a {
 }
 
 
-/* =========================
-   PAGE RECHERCHE (maquette)
-========================= */
-
 .page-recherche {
     padding: 30px 60px 70px 60px;
     max-width: 1400px;
@@ -2062,7 +2058,7 @@ a {
     margin: 0 0 14px 0;
     font-size: 16px;
     font-weight: 900;
-    color: white;
+    color: #faf7d0;
 }
 
 /* users (2 colonnes comme maquette) */
@@ -2172,7 +2168,7 @@ a {
 .titre-article-recherche {
     font-size: 13px;
     font-weight: 900;
-    color: white;
+    color: #faf7d0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2199,4 +2195,290 @@ a {
 .image-article-compact {
     height: 80px;
     object-fit: cover;
+}
+
+
+/* barre filtre de la page article*/
+
+.barre-filtres {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 50px;
+}
+
+.barre-filtres h2,
+.barre-filtres h3,
+.barre-filtres .titre-barre {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.barre-filtres select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-color: transparent;
+    border: 1px solid #e5bf20;
+    color: #e5bf20;
+
+    padding: 10px 42px 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+
+    min-width: 220px;
+    outline: none;
+    cursor: pointer;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, #e5bf20 50%),
+        linear-gradient(135deg, #e5bf20 50%, transparent 50%);
+    background-position:
+        calc(100% - 18px) 50%,
+        calc(100% - 12px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+.barre-filtres select option {
+    color: #050722;
+}
+
+.barre-filtres select:focus {
+    box-shadow: 0 0 0 2px rgba(229, 191, 32, 0.15);
+}
+
+
+
+.barre-filtres button,
+.barre-filtres .btn-filtrer {
+    background: transparent;
+    border: 1px solid #e5bf20;
+    color: #e5bf20;
+
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.barre-filtres button:hover,
+.barre-filtres .btn-filtrer:hover {
+    background-color: #01021f;
+}
+
+.barre-filtres a,
+.barre-filtres .reset {
+    color: #e5bf20;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 10px;
+    white-space: nowrap;
+}
+
+.barre-filtres a:hover,
+.barre-filtres .reset:hover {
+    text-decoration: underline;
+}
+
+/* bloc commentaires sous le texte */
+.bloc-commentaires {
+    margin-top: 18px;
+    padding: 16px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* form commentaire */
+.form-commentaire {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-commentaire textarea {
+    border: 1px solid rgba(229, 191, 32, 0.55);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.18);
+    color: #faf7d0;
+    font-size: 13px;
+    outline: none;
+    resize: none;
+}
+
+.form-commentaire textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+}
+
+.form-commentaire button {
+    align-self: flex-end;
+    border: none;
+    cursor: pointer;
+    background-color: #e5bf20;
+    color: #01021f;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.form-commentaire button:hover {
+    opacity: 0.9;
+}
+
+.liste-carac a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.liste-carac a:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+
+.comment-card a,
+.comment-header a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.comment-card a:hover {
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.grille-similaires-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.col-droite .carte-populaire {
+    height: 140px;
+}
+
+.col-droite .texte-article {
+    font-size: 11px;
+    padding: 12px 12px;
+}
+
+.col-droite .icone-fleche {
+    font-size: 30px;
+}
+
+
+.page-redacteurs {
+    padding: 30px 60px 70px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.entete-redacteurs {
+    margin-bottom: 26px;
+}
+
+.titre-redacteurs {
+    margin: 0 0 10px 0;
+    font-size: 34px;
+    font-weight: 900;
+    font-family: 'Abril Fatface', cursive;
+    letter-spacing: 0.5px;
+    color: #faf7d0;
+}
+
+.sous-texte-redacteurs {
+    margin: 0 0 22px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+}
+
+.filtres-redacteurs {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.label-filtres-redacteurs {
+    font-size: 13px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.boutons-filtres-redacteurs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-filtre-redacteur {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 191, 32, 0.65);
+    background: transparent;
+    color: #e5bf20;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.btn-filtre-redacteur.actif {
+    background: #e5bf20;
+    color: #01021f;
+}
+
+.btn-filtre-redacteur:hover {
+    opacity: 0.9;
+}
+
+.grille-redacteurs {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.carte-redacteur {
+    text-decoration: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-redacteur:hover {
+    opacity: 0.95;
+}
+
+.redacteur-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.redacteur-nom {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #e5bf20;
+    background: rgba(0, 0, 0, 0.20);
+    text-align: center;
 }

@@ -194,45 +194,6 @@
                     Ces articles ne sont pas encore visibles par les autres utilisateurs.
                 </p>
 
-                        <div>
-                            @foreach($brouillons as $brouillon)
-                                <x-card-article :article="$brouillon" />
-                            @endforeach
-                        </div>
-                    </div>
-
-                @endif
-
-                {{-- PROFILS SIMILAIRES --}}
-                <div>
-                    <h2>Profils similaires</h2>
-
-                    @if($profilsSimilaires->isEmpty())
-                        <p>Aucun profil similaire trouvé.</p>
-                    @else
-                        <div>
-                            @foreach($profilsSimilaires as $profil)
-                                <x-card-user :user="$profil" />
-                                <x-follow-button :user="$profil" :estDejaSuivi="Auth::check() ? $profil->suiveurs->contains(Auth::id()) : false"/>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
-
-                <div>
-                    {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
-                    <h2>Articles aimés</h2>
-
-                    @if($articlesAimes->isEmpty())
-                        <p>Cet utilisateur n'a pas encore aimé d'articles.</p>
-                    @else
-                        <div>
-                            @foreach($articlesAimes as $article)
-                                <x-card-article :article="$article" />
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
                 <div class="grille-brouillons">
                     @foreach($brouillons as $brouillon)
                         <x-card-article :article="$brouillon" />

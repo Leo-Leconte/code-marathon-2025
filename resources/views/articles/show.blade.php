@@ -11,14 +11,20 @@
             @endif
 
             <div class="contenu-article">
+                {{-- COLONNE GAUCHE --}}
                 <div class="col-gauche">
-                    {{-- Modification & supression --}}
+                    {{-- actions --}}
                     <div class="actions-article">
                         <a href="{{ route('articles.edit', ['article' => $article->id]) }}" class="btn-annuler">
                             Modifier
                         </a>
 
-                        <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
+                        <form
+                            action="{{ route('articles.destroy', ['article' => $article->id]) }}"
+                            method="POST"
+                            onsubmit="return confirm('Supprimer cet article ?')"
+                            style="display:inline;"
+                        >
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn-supprimer">Supprimer</button>
@@ -80,9 +86,8 @@
                             </p>
                         </div>
 
-                        {{-- modif ce que tu veux ici clement pour conclusion--}}
                         <div class="ligne-carac">
-                            <i class='bx bx-headphone'></i>
+                            <i class='bx bx-check-circle'></i>
                             <p>
                                 <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
                                     <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
@@ -92,7 +97,7 @@
                     </div>
 
                     <div class="bloc-texte">
-                        {!! nl2br(e($article->texte ?? '')) !!}
+                        {!! \App\Helpers\Markdown::parse($article->texte ?? '') !!}
                     </div>
 
                     <p class="infos-article">
@@ -116,33 +121,38 @@
                         @else
                             <p class="texte-vide">Aucun commentaire pour cet article.</p>
                         @endif
+
+                        {{-- ajout commentaire --}}
+                        @auth
+                            <form class="form-commentaire" action="{{ route('articles.commentaires.store', $article) }}" method="POST">
+                                @csrf
+
+                                <textarea
+                                    name="contenu"
+                                    rows="4"
+                                    required
+                                    placeholder="Écrivez votre commentaire..."
+                                ></textarea>
+
+                                <button type="submit">Publier</button>
+                            </form>
+                        @endauth
                     </div>
 
-                    {{-- si tu as "articles similaires" dans ta maquette, tu peux ajouter un autre bloc ici --}}
-                    {{-- <div class="bloc-droite"> ... </div> --}}
+                    @if(isset($articlesSimilaires) && $articlesSimilaires->count())
+                        <div class="bloc-droite">
+                            <h2 class="titre-bloc">Articles en rapport</h2>
+
+                            {{-- grille 2x2 --}}
+                            <div class="grille-similaires-4">
+                                @foreach($articlesSimilaires->take(4) as $similaire)
+                                    <x-card-article :article="$similaire" />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
-        <x-card-like-button :article="$article" />
-
-        <section>
-            <h3>Ajouter un commentaire</h3>
-
-            <form action="{{ route('articles.commentaires.store', $article) }}" method="POST">
-                @csrf
-
-                <textarea
-                        name="contenu"
-                        rows="4"
-                        required
-                        placeholder="Écrivez votre commentaire..."
-                ></textarea>
-
-                <button type="submit">
-                    Publier
-                </button>
-            </form>
-        </section>
-
     @endsection
 </x-layout.app>
