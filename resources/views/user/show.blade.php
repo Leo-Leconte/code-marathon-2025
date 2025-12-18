@@ -62,6 +62,23 @@
                     </div>
 
                 @endif
+
+                {{-- PROFILS SIMILAIRES --}}
+                <div>
+                    <h2>Profils similaires</h2>
+
+                    @if($profilsSimilaires->isEmpty())
+                        <p>Aucun profil similaire trouvé.</p>
+                    @else
+                        <div>
+                            @foreach($profilsSimilaires as $profil)
+                                <x-card-user :user="$profil" />
+                                <x-follow-button :user="$profil" :estDejaSuivi="Auth::check() ? $profil->suiveurs->contains(Auth::id()) : false"/>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+
                 <div>
                     {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
                     <h2>Articles aimés</h2>
