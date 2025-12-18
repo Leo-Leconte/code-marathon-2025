@@ -2,42 +2,65 @@
     @section('contenu')
         <article>
             {{-- Modification & supression --}}
+            @auth
             <div>
-                <a href="{{ route('articles.create') }}">Créer un nouvel article</a>
-                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
+                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">Modifier</a>
 
                 <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
-                        [ Supprimer ]
+                        Supprimer
                     </button>
                 </form>
             </div>
+            @endauth
 
             <hr>
 
             {{-- Titre --}}
-            <h1><strong>Titre :</strong> {{ $article->titre ?? 'Titre manquant' }}</h1>
-            <p><strong>Vues :</strong> {{ $article->nb_vues ?? 0 }}</p>
-            @if(!empty($article->image))
-                <p><strong>Image :</strong></p>
-                <img src="{{ asset('storage/articles' . $article->image) }}" alt="Image de l'article" >
-            @endif
-            <p><strong>Caractéristique :</strong> {{$article->caracteristique ?? ''}}</p>
-            <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
-            <div>
-                <strong>Contenu :</strong> {!! nl2br(e($article->texte ?? '')) !!}
-            </div>
+            <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
 
-            @if(!empty($article->media))
-                <p><strong>Audio :</strong></p>
-                <audio controls preload="none">
-                    <source src="{{ asset('storage/articles' . $article->media) }}">
-                    Votre navigateur ne supporte pas l'élément audio.
-                </audio>
+            <p>
+                {{--  vue avec ou sans s --}}
+                {{ $article->nb_vues }} vue{{ $article->nb_vues > 1 ? 's' : '' }}
+            </p>
+
+            {{-- Image --}}
+            @if(!empty($article->image))
+                <div>
+                    {{-- On vérifie si le chemin commence par '/' (donc c'est un Seeder) ou non (donc c'est un Upload), sans ça ça ne peut absolument pas fonctionner j'ai l'impression d'avoir tout essayé x) --}}
+                    <img src="{{ str_starts_with($article->image, '/') ? asset($article->image) : asset('storage/' . $article->image) }}" alt="{{ $article->titre }}">
+                </div>
             @endif
-            {{-- Autre --}}
+
+            {{-- Lecteur Audio --}}
+            @if(!empty($article->media))
+                <div>
+                    @php
+                        if (str_starts_with($article->media, 'http')) {
+                            $urlAudio = $article->media; // On garde l'URL donc telle quelle
+                        } elseif (str_starts_with($article->media, '/')) {
+                            $urlAudio = asset($article->media); // Seeder donc local
+                        } else {
+                            $urlAudio = asset('storage/' . $article->media); // Uploaded donc par l'utilisateur
+                        }
+                    @endphp
+                    <p>Audio :</p>
+                    <audio controls>
+                        <source src="{{ $urlAudio }}" type="audio/mpeg">
+                        Votre navigateur ne supporte pas l'élément audio.
+                    </audio>
+                </div>
+            @endif
+
+            {{-- Résumé --}}
+            <p><strong>Résumé :</strong> {{ $article->resume ?? '' }}</p>
+
+            {{-- Corps de l'article --}}
+            <div>
+                {!! nl2br(e($article->texte ?? '')) !!}
+            </div>
 
             <p>
                 <strong>Rythme :</strong> {{ $article->rythme->nom ?? 'Non défini' }} |
@@ -62,5 +85,8 @@
                 <p>Aucun commentaire pour cet article.</p>
             @endif
         </section>
+
+        <x-card-like-button :article="$article" />
+
     @endsection
 </x-layout.app>

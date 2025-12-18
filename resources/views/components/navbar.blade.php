@@ -5,15 +5,18 @@
 
     <div class="liens">
         <a href="{{ route('accueil') }}">Accueil</a>
-        <a href="#articles">Articles</a>
+        <a href="{{ route('articles') }}">Articles</a>
         <a href="{{ route('test-vite') }}">Test Vite</a>
         <a href="{{ route('contact') }}">Contact</a>
     </div>
 
     <form action="{{ route('search') }}" method="GET" class="recherche">
-        <span class="icone-recherche"></span>
+<span class="icone-recherche">
+    <i class="bx bx-search"></i>
+</span>
+
         <input type="text" name="q" placeholder="Recherche...">
-    </form>²
+    </form>
 
     <div class="actions">
         @auth

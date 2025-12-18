@@ -8,6 +8,7 @@ use App\Models\Conclusion;
 use App\Models\Rythme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -36,86 +37,78 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function create(){
-
-        $rythmes = Rythme::all();
-        $accessibilites = Accessibilite::all();
-        $conclusions = Conclusion::all();
-
-        return view('articles.create', [
-            'rythmes' => $rythmes,
-            'accessibilites' => $accessibilites,
-            'conclusions' => $conclusions
-        ]);
+    public function create()
+    {
+        return view('articles.create')
+            ->with('rythmes', Rythme::all())
+            ->with('accessibilites', Accessibilite::all())
+            ->with('conclusions', Conclusion::all());
     }
 
-    public function store(Request $request){
+
+    public function store(Request $request)
+    {
         $validatedData = $request->validate([
-            // La validation
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'required|image|mimes:jpeg,png,jpg', // Je suppose qu'on va utiliser uniquement ces extensions
-            'media' => 'required|mimes:mp3,wav,ogg|max:15000', // Pareil ici donc
-            // Pour vérifier que les id existent dans les bonnes tables
+            'image' => 'required|image|max:2048',
+            'media' => 'required|file|max:15000',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
         ]);
 
-        // La gestion des fichiers (qui sera enregistré dans storage donc)
         $imagePath = $request->file('image')->store('articles/images', 'public');
         $mediaPath = $request->file('media')->store('articles/sons', 'public');
 
-        // L'insertion dans la db
         Article::create([
             'titre' => $validatedData['titre'],
             'resume' => $validatedData['resume'],
             'texte' => $validatedData['texte'],
-            'image' => $imagePath, // Stockage du chemin de l'image
-            'media' => $mediaPath, // Stockage du chemin du son
+            'image' => $imagePath,
+            'media' => $mediaPath,
             'rythme_id' => $validatedData['rythme_id'],
             'accessibilite_id' => $validatedData['accessibilite_id'],
             'conclusion_id' => $validatedData['conclusion_id'],
-            'user_id' => Auth::id(), // L'id du user connecté (celui qui crée l'article)
-            'en_ligne' => $request->has('en_ligne'), // Case à cocher pour l'activation (true ou false du coup)
-            'nb_vues' => 0, // Je la mets par défaut à 0
+            'user_id' => Auth::id(),
+            'en_ligne' => $request->has('en_ligne'),
+            'nb_vues' => 0,
         ]);
 
-        // Et une redirection pour terminer, je rajouterai plus tard si j'ai oublié quelque chose, aucun soucis à ce niveau-là
-        return redirect()->route('accueil')->with("L'article a bien été enregistré !!");
+        return redirect()->route('accueil')->with('status', "L'article a bien été enregistré !");
     }
+
     public function edit(Article $article)
     {
-        $rythmes = Rythme::all();
-        $accessibilites = Accessibilite::all();
-        $conclusions = Conclusion::all();
-
         return view('articles.edit', [
             'article' => $article,
-            'rythmes' => $rythmes,
-            'accessibilites' => $accessibilites,
-            'conclusions' => $conclusions
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
         ]);
     }
+
     public function update(Request $request, Article $article)
     {
         $validatedData = $request->validate([
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
             'texte' => 'required|string',
-            'image' => 'image|mimes:jpeg,png,jpg',
-            'media' => 'mimes:mp3,wav,ogg|max:15000',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'media' => 'nullable|file|max:15000',
             'rythme_id' => 'required|exists:rythmes,id',
             'accessibilite_id' => 'required|exists:accessibilites,id',
             'conclusion_id' => 'required|exists:conclusions,id',
         ]);
 
         if ($request->hasFile('image')) {
+            if($article->image) { Storage::disk('public')->delete($article->image); }
             $validatedData['image'] = $request->file('image')->store('articles/images', 'public');
         }
 
         if ($request->hasFile('media')) {
+            if($article->media) { Storage::disk('public')->delete($article->media); }
             $validatedData['media'] = $request->file('media')->store('articles/sons', 'public');
         }
 
@@ -123,11 +116,36 @@ class ArticleController extends Controller
             'en_ligne' => $request->has('en_ligne')
         ]));
 
-        return redirect()->route('accueil')->with('success', 'Article mis à jour !');
+        return redirect()->route('accueil')->with('status', 'Article mis à jour !');
     }
+
     public function destroy(Article $article)
     {
+        if($article->image) { Storage::disk('public')->delete($article->image); }
+        if($article->media) { Storage::disk('public')->delete($article->media); }
+
         $article->delete();
+
         return redirect()->route('accueil')->with('status', 'Article supprimé !');
     }
+
+    public function show(Article $article)
+    {
+        // Charger les commentaires et leurs auteurs
+        $article->load('avis.user');
+
+        // Comptage des vues (1 fois par session)
+        $viewed = session()->get('viewed_articles', []);
+
+        if (!in_array($article->id, $viewed)) {
+            $article->increment('nb_vues');
+            $article->refresh();
+
+            $viewed[] = $article->id;
+            session()->put('viewed_articles', $viewed);
+        }
+
+        return view('articles.show', compact('article'));
+    }
+
 }

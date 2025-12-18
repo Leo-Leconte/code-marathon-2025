@@ -1,63 +1,44 @@
 @extends('components.layout.app')
 
 @section('contenu')
-    <div class="container mx-auto px-4 py-8">
-
+    <div>
         {{-- 1. EN-TÊTE DU PROFIL --}}
-        <div class="bg-white shadow rounded-lg p-6 mb-6">
-            <div class="flex justify-between items-center">
+        <div>
+            <div>
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-800">{{ $user->name }}</h1>
+                    <h1>{{ $user->name }}</h1>
                     @if(Auth::id() === $user->id)
-                        <a href="{{ route('user.edit', $user->id) }}" class="text-sm bg-gray-200 text-gray-700 px-3 py-1 rounded hover:bg-gray-300 ml-4">
+                        <a href="{{ route('user.edit', $user->id) }}">
                             ⚙️ Modifier mon profil
                         </a>
                     @endif
-                    <p class="text-gray-600">Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
+                    <p>Membre depuis le {{ $user->created_at->format('d/m/Y') }}</p>
                 </div>
 
-                {{-- Bouton Suivre / Ne plus suivre (Caché si c'est mon propre profil) --}}
-                @auth
-                    @if(Auth::id() !== $user->id)
-                        <form action="{{ route('user.follow', $user->id) }}" method="POST">
-                            @csrf
-                            <button type="submit"
-                                    class="px-4 py-2 rounded text-white transition duration-300 {{ $estDejaSuivi ? 'bg-gray-500 hover:bg-gray-600' : 'bg-blue-600 hover:bg-blue-700' }}">
-                                {{ $estDejaSuivi ? 'Ne plus suivre' : 'Suivre' }}
-                            </button>
-                        </form>
-                    @endif
-                @endauth
+                <x-follow-button :user="$user" :estDejaSuivi="$estDejaSuivi"/>
             </div>
 
             {{-- Statistiques --}}
-            <div class="flex gap-8 mt-6 border-t pt-4">
+            <div>
                 <div>
-                    <a href="{{ route('user.followers', $user->id) }}" class="text-center hover:bg-gray-50 p-2 rounded">
-                        <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuiveurs }}</span>
-                        <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnés</span>
-                    </a>
+                    <x-stat-badge :user="$user" :value="$nbSuiveurs" string="Abonnés" route="user.followers"/>
                 </div>
                 <div>
-                <a href="{{ route('user.followings', $user->id) }}" class="text-center hover:bg-gray-50 p-2 rounded">
-                    <span class="block text-2xl font-bold text-indigo-600">{{ $nbSuivis }}</span>
-                    <span class="text-gray-500 text-sm uppercase tracking-wide">Abonnements</span>
-                </a>
+                    <x-stat-badge :user="$user" :value="$nbSuivis" string="Abonnements" route="user.followings"/>
+                </div>
             </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-            {{-- COLONNE GAUCHE (1/3) : Préférences --}}
-            <div class="lg:col-span-1 space-y-6">
-                <div class="bg-white shadow rounded-lg p-6">
-                    <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">Ses préférences</h2>
+            <div>
+            <div>
+                {{-- COLONNE GAUCHE (1/3) : Préférences --}}
+                <div>
+                    <h2>Ses préférences</h2>
 
                     @if($preferences->isEmpty())
-                        <p class="text-gray-500 italic text-sm">Aucune préférence détectée pour le moment.</p>
+                        <p>Aucune préférence détectée pour le moment.</p>
                     @else
-                        <div class="flex flex-wrap gap-2">
+                        <div>
                             @foreach($preferences as $pref)
-                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                <span>
                                     {{ $pref->nom ?? $pref->libelle ?? 'Tag' }}
                                 </span>
                             @endforeach
@@ -65,57 +46,32 @@
                     @endif
                 </div>
             </div>
-
-            {{-- COLONNE DROITE (2/3) : Articles --}}
-            <div class="lg:col-span-2 space-y-6">
-
-                {{-- 2. MES BROUILLONS (Visible uniquement par le propriétaire) --}}
                 @if(isset($brouillons) && $brouillons->isNotEmpty())
-                    <div class="bg-yellow-50 border-l-4 border-yellow-400 shadow rounded-lg p-6">
-                        <h2 class="text-lg font-bold mb-4 text-yellow-800 flex items-center gap-2">
-                            🚧 Mes articles en cours de rédaction
-                        </h2>
-                        <ul class="space-y-3">
-                            @foreach($brouillons as $brouillon)
-                                <li class="flex justify-between items-center bg-white p-3 rounded shadow-sm">
-                                    <span class="font-semibold text-gray-700">
-                                        {{ $brouillon->titre ?? 'Sans titre' }}
-                                    </span>
-                                    <span class="text-xs font-bold bg-yellow-200 text-yellow-800 px-2 py-1 rounded">
-                                        Brouillon
-                                    </span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                    {{-- COLONNE DROITE (2/3) : Articles --}}
+                    <div>
+                        <h2>Mes articles en cours de rédaction</h2>
+                        <p>
+                            Ces articles ne sont pas encore visibles par les autres utilisateurs.
+                        </p>
 
-                {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
-                <div class="bg-white shadow rounded-lg p-6">
-                    <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">Articles aimés</h2>
+                        <div>
+                            @foreach($brouillons as $brouillon)
+                                <x-card-article :article="$brouillon" />
+                            @endforeach
+                        </div>
+                    </div>
+
+                @endif
+                <div>
+                    {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
+                    <h2>Articles aimés</h2>
 
                     @if($articlesAimes->isEmpty())
-                        <p class="text-gray-500 italic">Cet utilisateur n'a pas encore aimé d'articles.</p>
+                        <p>Cet utilisateur n'a pas encore aimé d'articles.</p>
                     @else
-                        <div class="grid gap-4">
+                        <div>
                             @foreach($articlesAimes as $article)
-                                <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded transition">
-                                    {{-- Image miniature (optionnel) --}}
-                                    @if($article->image)
-                                        <img src="{{ asset($article->image) }}" class="w-16 h-16 object-cover rounded" alt="img">
-                                    @else
-                                        <div class="w-16 h-16 bg-gray-200 rounded flex items-center justify-center text-gray-400">?</div>
-                                    @endif
-
-                                    <div>
-                                        <a href="{{ route('article.show', $article->id) }}" class="text-lg font-semibold text-blue-600 hover:underline">
-                                            {{ $article->titre }}
-                                        </a>
-                                        <p class="text-sm text-gray-500">
-                                            {{ Str::limit($article->resume, 60) }}
-                                        </p>
-                                    </div>
-                                </div>
+                                <x-card-article :article="$article" />
                             @endforeach
                         </div>
                     @endif
