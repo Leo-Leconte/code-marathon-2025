@@ -58,6 +58,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/user/{user}', [UserController::class, 'destroy'])->name('user.destroy');
 });
 
+Route::get('/redacteurs', [UserController::class, 'redac'])->name('user.redacteurs');
+
 // ajouter un commentaire
 Route::post('/articles/{article}/commentaires', [AvisController::class, 'store'])
     ->middleware('auth')

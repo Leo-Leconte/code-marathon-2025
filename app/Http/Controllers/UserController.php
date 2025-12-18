@@ -58,6 +58,14 @@ class UserController extends Controller
     }
 
     // --- NOUVELLES MÉTHODES ---
+    public function redac()
+    {
+        $users = User::with(['mesArticles', 'suiveurs', 'suivis', 'likes'])
+            ->withCount(['mesArticles', 'suiveurs', 'suivis', 'likes'])
+            ->get();
+
+        return view('user.redacteur', compact('users'));
+    }
 
     // 1. Liste des abonnés
     public function followers(User $user)
