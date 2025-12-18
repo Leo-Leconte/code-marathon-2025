@@ -6,11 +6,20 @@
 
     @if($c)
         <div class="comment-header">
-            @if(isset($c->user) && !empty($c->user->avatar))
-                <img class="comment-avatar" src="{{ asset('storage/articles' . $c->user->avatar) }}" alt="Avatar de {{ $c->user->name }}">
+            @if(isset($c->user)&& $c->user->avatar&& file_exists(public_path('storage/' . $c->user->avatar)))
+                <img
+                        class="comment-avatar"
+                        src="{{ asset('storage/' . $c->user->avatar) }}"
+                        alt="Avatar de {{ $c->user->name }}"
+                >
             @else
-                <img class="comment-avatar" src="{{ asset('images/default-avatar.png') }}" alt="Avatar">
+                <img
+                        class="comment-avatar"
+                        src="{{ Vite::asset('resources/images/no-profile-picture.png') }}"
+                        alt="Avatar par défaut"
+                >
             @endif
+
             <div class="comment-meta">
                 <strong>{{ $c->user->name ?? ($c->auteur ?? 'Anonyme') }}</strong>
                 <span class="comment-date">{{ optional($c->created_at)->format('d/m/Y H:i') }}</span>

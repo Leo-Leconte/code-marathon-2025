@@ -8,7 +8,12 @@
 
         {{-- 2. On ajoute la classe 'image-article' sur les balises img --}}
         @if(isset($article) && !empty($article->image))
-            <img src="{{ asset('' . $article->image) }}" alt="{{ $article->titre }}" class="image-article">
+            @php
+                $cheminImage = str_starts_with($article->image, '/')
+                               ? asset($article->image)
+                               : asset('storage/' . $article->image);
+            @endphp
+            <img src="{{ $cheminImage }}" alt="{{ $article->titre }}" class="image-article">
         @elseif(isset($imageUrl))
             <img src="{{ $imageUrl }}" alt="Image" class="image-article">
         @endif
@@ -25,6 +30,10 @@
                 <p style="margin:0; opacity: 0.8;">
                     {{ Str::limit($article->resume ?? ($slot ?? 'Résumé absent'), 40) }}
                 </p>
+                {{-- Tes infos Rythme et Accessibilité (discret pour pas casser le design) --}}
+                <small style="display:block; margin-top:5px; font-size:10px;">
+                    {{ $article->rythme->nom ?? '' }} | {{ $article->accessibilite->nom ?? '' }}
+                </small>
             </div>
 
             {{-- 5. On ajoute les classes du bouton sur les liens --}}
