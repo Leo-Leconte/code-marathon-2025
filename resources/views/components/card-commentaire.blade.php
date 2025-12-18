@@ -1,9 +1,9 @@
-<div class="comment-card" data-comment-id="{{ $c->id ?? '' }}">
-    @php
-        // accepter soit $avis soit $commentaire pour compatibilité
-        $c = $avis ?? $commentaire ?? null;
-    @endphp
+@php
+    // accepter soit $avis soit $commentaire pour compatibilité
+    $c = $avis ?? $commentaire ?? null;
+@endphp
 
+<div class="comment-card" data-comment-id="{{ $c->id ?? '' }}">
     @if($c)
         <div class="comment-header">
             <x-card-user :user="$c->user" />
@@ -11,7 +11,7 @@
         </div>
 
         <div class="comment-body">
-            {!! nl2br(e($c->contenu ?? '')) !!}
+            {!! \App\Helpers\Markdown::parse($c->contenu ?? '') !!}
         </div>
     @else
         <div>Aucun commentaire disponible.</div>

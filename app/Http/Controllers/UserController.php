@@ -30,13 +30,29 @@ class UserController extends Controller
         $nbSuivis = $user->suivis->count();
         $estDejaSuivi = Auth::check() ? $user->suiveurs->contains(Auth::id()) : false;
 
-        return view('user.show', compact('user', 'articlesAimes', 'preferences', 'nbSuiveurs', 'nbSuivis', 'estDejaSuivi', 'brouillons'));
+        // NOUVEAU : Récupérer les profils similaires
+        $profilsSimilaires = collect();
+        if ($articlesAimes->isNotEmpty()) {
+            $articlesAimesIds = $articlesAimes->pluck('id')->toArray();
+
+            // Récupérer les utilisateurs qui ont aimé les mêmes articles
+            $profilsSimilaires = User::where('id', '!=', $user->id)
+                ->whereHas('likes', function ($query) use ($articlesAimesIds) {
+                    $query->whereIn('article_id', $articlesAimesIds);
+                })
+                ->with('likes')
+                ->distinct()
+                ->limit(6)
+                ->get();
+        }
+
+        return view('user.show', compact('user', 'articlesAimes', 'preferences', 'nbSuiveurs', 'nbSuivis', 'estDejaSuivi', 'brouillons', 'profilsSimilaires'));
     }
 
     public function toggleFollow(User $user)
     {
         $currentUser = Auth::user();
-        if ($currentUser->id === $user->id) return back();
+        if (!$currentUser || $currentUser->id === $user->id) return back();
         $currentUser->suivis()->toggle($user->id);
         return back();
     }

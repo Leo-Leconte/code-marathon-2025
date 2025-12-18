@@ -1,66 +1,87 @@
 <x-layout.app title="Résultats de recherche pour '{{ $query }}'">
 
 @section('contenu')
-    <div class="container mx-auto px-4 py-8">
-        <h1 class="text-2xl font-bold mb-6">Résultats pour : "<span class="text-blue-600">{{ $query }}</span>"</h1>
+<div class="page-recherche">
 
-        {{-- ================= UTILISATEURS TROUVÉS ================= --}}
-        <div class="mb-10">
-            <h2 class="text-xl font-semibold mb-4 border-b pb-2 flex items-center">
-                👤 Utilisateurs ({{ $users->count() }})
-            </h2>
-            @if($users->isEmpty())
-                <p class="text-gray-500 italic">Aucun utilisateur trouvé.</p>
-            @else
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    @foreach($users as $user)
-                        <a href="{{ route('user.show', $user->id) }}" class="flex items-center bg-white p-4 rounded-lg shadow hover:shadow-md transition hover:bg-gray-50">
-                            {{-- Avatar basique si tu en as un, sinon un cercle coloré --}}
+    <h1 class="titre-recherche">
+        Résultats pour : <span>“{{ $query }}”</span>
+    </h1>
 
-                            <span class="font-semibold text-gray-800">{{ $user->name }}</span>
-                        </a>
-                    @endforeach
-                </div>
-            @endif
-        </div>
+    <p class="nb-resultats">
+        {{ $users->count() + $articles->count() }} résultats trouvés
+    </p>
 
-        {{-- ================= ARTICLES TROUVÉS ================= --}}
-        <div>
-            <h2 class="text-xl font-semibold mb-4 border-b pb-2 flex items-center">
-                📰 Articles ({{ $articles->count() }})
-            </h2>
-            @if($articles->isEmpty())
-                <p class="text-gray-500 italic">Aucun article trouvé.</p>
-            @else
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($articles as $article)
-                        <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition duration-300">
+    {{-- Filtres (maquette) --}}
+    <div class="filtres-recherche">
+        <button class="filtre actif" type="button">Tout</button>
+        <button class="filtre" type="button">Artistes et utilisateurs ({{ $users->count() }})</button>
+        <button class="filtre" type="button">Articles ({{ $articles->count() }})</button>
+    </div>
 
-                            {{-- 👇 AJOUT DE L'IMAGE ICI 👇 --}}
-                            <a href="{{ route('article.show', $article->id) }}">
-                                <img src="{{ $article->image ? asset($article->image) : 'https://via.placeholder.com/400x200?text=Pas+d\'image' }}"
-                                     alt="{{ $article->titre }}"
-                                     class="w-full h-40 object-cover">
-                            </a>
+    {{-- ================= UTILISATEURS TROUVÉS ================= --}}
+    <div class="bloc-recherche">
+        <h2 class="titre-section-recherche">
+            {{ $users->count() }} utilisateur{{ $users->count() > 1 ? 's' : '' }} trouvé{{ $users->count() > 1 ? 's' : '' }}
+        </h2>
 
-                            <div class="p-4">
-                                <h3 class="font-bold text-lg mb-2 leading-tight">
-                                    <a href="{{ route('article.show', $article->id) }}" class="hover:text-blue-600">
-                                        {{ $article->titre }}
-                                    </a>
-                                </h3>
-                                <p class="text-gray-600 text-sm mb-4 line-clamp-3">
-                                    {{ $article->resume }}
-                                </p>
-                                <a href="{{ route('article.show', $article->id) }}" class="inline-block text-blue-600 hover:text-blue-800 text-sm font-semibold transition">
-                                    Lire l'article →
-                                </a>
+        @if($users->isEmpty())
+            <p class="texte-vide">Aucun utilisateur trouvé.</p>
+        @else
+            <div class="grille-users">
+                @foreach($users as $user)
+                    <a class="carte-user" href="{{ route('user.show', $user->id) }}">
+                        <div class="user-gauche">
+                            {{-- Avatar : si tu n’as pas encore d’avatar en BDD, on met l’image par défaut --}}
+                            <img class="user-avatar" src="{{ Vite::asset('resources/images/no-profile-picture.png') }}" alt="Avatar">
+                            <div class="user-texte">
+                                <div class="user-nom">{{ $user->name }}</div>
+                                <div class="user-role">Rédacteur</div>
                             </div>
                         </div>
-                    @endforeach
-                </div>
-            @endif
-        </div>
+
+                        <span class="btn-voir-profil">Voir le profil</span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </div>
+
+
+    {{-- ================= ARTICLES TROUVÉS ================= --}}
+    <div class="bloc-recherche">
+        <h2 class="titre-section-recherche">
+            {{ $articles->count() }} article{{ $articles->count() > 1 ? 's' : '' }} trouvé{{ $articles->count() > 1 ? 's' : '' }}
+        </h2>
+
+        @if($articles->isEmpty())
+            <p class="texte-vide">Aucun article trouvé.</p>
+        @else
+            {{-- Tu peux soit réutiliser ta grille/cards d’accueil, soit faire une grille dédiée --}}
+            <div class="grille-articles-recherche">
+                @foreach($articles as $article)
+                    <a class="carte-article-recherche" href="{{ route('article.show', $article->id) }}">
+                        <div class="img-article-recherche">
+                            <img
+                                src="{{ $article->image ? asset($article->image) : Vite::asset('resources/images/banner.jpg') }}"
+                                alt="{{ $article->titre }}"
+                            >
+                        </div>
+
+                        <div class="txt-article-recherche">
+                            <div class="titre-article-recherche">{{ $article->titre }}</div>
+                            <div class="resume-article-recherche">{{ Str::limit($article->resume, 90) }}</div>
+                        </div>
+
+                        <div class="fleche-article-recherche">
+                            <i class='bx bx-chevron-right'></i>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        @endif
+    </div>
+
+</div>
 @endsection
+
 </x-layout.app>

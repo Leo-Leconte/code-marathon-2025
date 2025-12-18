@@ -25,15 +25,44 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with('editeur')
-            ->where('en_ligne', true)
-            ->latest()
-            ->get();
+        // 1. Début de la requête
+        $query = Article::query();
+        // (Ajoutez ->with('...') si besoin pour optimiser)
 
+        // 2. Filtres (basés sur les noms de vos select dans la vue)
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->get('rythme_id'));
+        }
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->get('accessibilite_id'));
+        }
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->get('conclusion_id'));
+        }
+
+        // 3. Gestion du TRI (Ajouté ici)
+        if ($request->get('sort') === 'alpha_asc') {
+            $query->orderBy('titre', 'asc');
+        }
+        elseif ($request->get('sort') === 'alpha_desc') {
+            $query->orderBy('titre', 'desc');
+        }
+        else {
+            // Par défaut
+            $query->latest();
+        }
+
+        // 4. Récupération des données
+        $articles = $query->paginate(10); // ou ->get()
+
+        // 5. Retour vers la vue avec toutes les options
         return view('articles.index', [
-            'articles' => $articles
+            'articles' => $articles,
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
         ]);
     }
 
@@ -131,21 +160,31 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        // Charger les commentaires et leurs auteurs
+        // Charger commentaires + auteurs
         $article->load('avis.user');
 
-        // Comptage des vues (1 fois par session)
+        // Comptage des vues (1 par session)
         $viewed = session()->get('viewed_articles', []);
-
         if (!in_array($article->id, $viewed)) {
             $article->increment('nb_vues');
             $article->refresh();
-
-            $viewed[] = $article->id;
-            session()->put('viewed_articles', $viewed);
+            session()->push('viewed_articles', $article->id);
         }
 
-        return view('articles.show', compact('article'));
+        // 🔥 Articles en rapport
+        $articlesSimilaires = Article::where('id', '!=', $article->id)
+            ->where('en_ligne', true)
+            ->where(function ($query) use ($article) {
+                $query->where('rythme_id', $article->rythme_id)
+                    ->orWhere('accessibilite_id', $article->accessibilite_id)
+                    ->orWhere('conclusion_id', $article->conclusion_id);
+            })
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('articles.show', compact('article', 'articlesSimilaires'));
     }
+
 
 }
