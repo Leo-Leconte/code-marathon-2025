@@ -1,4 +1,4 @@
-@props(['article', 'title', 'imageUrl', 'linkUrl', 'linkText'])
+@props(['article', 'title', 'imageUrl', 'linkUrl', 'linkText', 'compact' => false])
 
 <div class="carte-populaire" data-article-id="{{ $article->id ?? '' }}">
     <div style="display: flex; flex-direction: column; height: 100%;">
@@ -10,9 +10,11 @@
                                ? asset($article->image)
                                : asset('storage/' . $article->image);
             @endphp
-            <img src="{{ $cheminImage }}" alt="{{ $article->titre }}" class="image-article">
+            <img src="{{ $cheminImage }}" alt="{{ $article->titre }}"
+                 class="image-article {{ $compact ? 'image-article-compact' : '' }}">
         @elseif(isset($imageUrl))
-            <img src="{{ $imageUrl }}" alt="Image" class="image-article">
+            <img src="{{ $imageUrl }}" alt="Image"
+                 class="image-article {{ $compact ? 'image-article-compact' : '' }}">
         @endif
 
         <div class="bas-carte">
@@ -42,10 +44,9 @@
             </div>
 
             @if(isset($article))
-<a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article">
-    <i class="bx bx-right-arrow-alt icone-fleche"></i>
-</a>
-
+                <a href="{{ route('article.show', ['article' => $article->id]) }}" class="bouton-article">
+                    <i class="bx bx-right-arrow-alt icone-fleche"></i>
+                </a>
             @elseif(isset($linkUrl) && isset($linkText))
                 <a href="{{ $linkUrl }}" class="bouton-article bouton-bleu">
                     {{ $linkText }}

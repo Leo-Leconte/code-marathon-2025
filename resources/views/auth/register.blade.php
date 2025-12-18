@@ -6,27 +6,16 @@
 
     <h1 class="titre-inscription">Créer un compte</h1>
 
-    <form class="grille-inscription" action="{{ route('register') }}" method="post">
+    <form action="{{ route('register') }}" method="post">
         @csrf
 
         <div class="carte-inscription">
+
             <label class="label-champ">Nom d’utilisateur</label>
             <div class="champ-icone">
                 <input type="text" name="name" required placeholder="John">
             </div>
 
-            <label class="label-champ">Nom de famille</label>
-            <div class="champ-icone">
-                <input type="text" name="lastname" placeholder="Doe">
-            </div>
-
-            <label class="label-champ">Date de naissance</label>
-            <div class="champ-icone">
-                <input type="text" name="birthdate" placeholder="xx/xx/xxxx">
-            </div>
-        </div>
-
-        <div class="carte-inscription">
             <label class="label-champ">Votre email</label>
             <div class="champ-icone">
                 <input type="email" name="email" required placeholder="example@gmail.com">
@@ -43,10 +32,15 @@
             </div>
 
             <div class="bloc-lien">
-                <a class="lien-secondaire" href="{{ route('login') }}">J’ai déjà un compte.</a>
+                <a class="lien-secondaire" href="{{ route('login') }}">
+                    J’ai déjà un compte.
+                </a>
             </div>
 
-            <button type="submit" class="bouton-principal">Valider l’inscription</button>
+            <button type="submit" class="bouton-principal">
+                Valider l’inscription
+            </button>
+
         </div>
     </form>
 
