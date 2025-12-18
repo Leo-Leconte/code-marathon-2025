@@ -10,6 +10,34 @@
                 </div>
             @endif
 
+            {{-- bouton ajout article (au-dessus de la barre de filtres) --}}
+            <a href="{{ route('articles.create') }}" class="bouton-ajout-article">
+                Ajoute ton propre article !
+            </a>
+
+            {{-- barre de filtres --}}
+            <div class="barre-filtres">
+                <span class="label-filtre">Afficher votre recherche :</span>
+
+                <div class="filtres">
+                    <a class="filtre" href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
+                        Accessibilité ▼
+                    </a>
+
+                    <a class="filtre" href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
+                        Rythme ▼
+                    </a>
+
+                    <a class="filtre" href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
+                        Conclusion ▼
+                    </a>
+
+                    <a class="filtre" href="{{ route('articles', ['tri' => 'recents']) }}">
+                        Les plus récents ▼
+                    </a>
+                </div>
+            </div>
+
             <div class="contenu-article">
                 {{-- COLONNE GAUCHE --}}
                 <div class="col-gauche">
