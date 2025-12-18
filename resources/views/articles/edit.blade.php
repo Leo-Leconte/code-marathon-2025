@@ -1,5 +1,4 @@
-@extends('components.layout.app')
-
+<x-layout.app title="Modification en cours">
 @section('contenu')
     <h1>Modifier l'article</h1>
 
@@ -21,6 +20,43 @@
             <p>Texte :</p>
             <textarea name="texte" required>{{ $article->texte }}</textarea>
         </div>
+
+        <div>
+            <p>Image :</p>
+            @php
+                $urlImg = $article->image;
+                if ($urlImg && !str_starts_with($urlImg, 'http') && !str_starts_with($urlImg, '/')) {
+                    $urlImg = asset('storage/' . $urlImg);
+                } elseif ($urlImg && str_starts_with($urlImg, '/')) {
+                    $urlImg = asset($urlImg);
+                }
+            @endphp
+
+            @if($urlImg)
+                <img src="{{ $urlImg }}" alt="Aperçu">
+            @endif
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <div>
+            <p>Média :</p>
+            @if($article->media)
+                <small style="display:block; margin-bottom:5px;">Fichier : {{ basename($article->media) }}</small>
+            @endif
+            <input type="file" name="media" accept="audio/*">
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
 
         <div>
             <p>Rythme :</p>
@@ -65,3 +101,4 @@
         </div>
     </form>
 @endsection
+    </x-layout.app>
