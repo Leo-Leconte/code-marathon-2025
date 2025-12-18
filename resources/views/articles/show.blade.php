@@ -30,10 +30,18 @@
             {{-- Lecteur Audio --}}
             @if(!empty($article->media))
                 <div>
+                    @php
+                        if (str_starts_with($article->media, 'http')) {
+                            $urlAudio = $article->media; // On garde l'URL donc telle quelle
+                        } elseif (str_starts_with($article->media, '/')) {
+                            $urlAudio = asset($article->media); // Seeder donc local
+                        } else {
+                            $urlAudio = asset('storage/' . $article->media); // Uploaded donc par l'utilisateur
+                        }
+                    @endphp
                     <p>Audio :</p>
                     <audio controls>
-                        {{-- Même logique donc --}}
-                        <source src="{{ str_starts_with($article->media, '/') ? asset($article->media) : asset('storage/' . $article->media) }}" type="audio/mpeg">
+                        <source src="{{ $urlAudio }}" type="audio/mpeg">
                         Votre navigateur ne supporte pas l'élément audio.
                     </audio>
                 </div>
