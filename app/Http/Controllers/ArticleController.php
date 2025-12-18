@@ -25,16 +25,31 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with('editeur')
-            ->where('en_ligne', true)
-            ->latest()
-            ->get();
+        // Charger les options pour les filtres (pour construire la liste dans la vue)
+        $rythmes = Rythme::orderBy('texte')->get();
+        $accessibilites = Accessibilite::orderBy('texte')->get();
+        $conclusions = Conclusion::orderBy('texte')->get();
 
-        return view('articles.index', [
-            'articles' => $articles
-        ]);
+        // Construire la query avec eager-loading
+        $query = Article::with(['rythme','accessibilite','conclusion','editeur']);
+
+        // Filtrage par *_id (plus robuste)
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->input('rythme_id'));
+        }
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->input('accessibilite_id'));
+        }
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->input('conclusion_id'));
+        }
+
+        // Pagination + conserver la query string (utile pour liens de pagination)
+        $articles = $query->where('en_ligne', true)->latest()->paginate(12)->withQueryString();
+
+        return view('articles.index', compact('articles','rythmes','accessibilites','conclusions'));
     }
 
     public function create()

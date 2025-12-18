@@ -1,24 +1,46 @@
 <x-layout.app title="Liste des articles">
     @section('contenu')
+        @auth
+            <a href="{{ route('articles.create') }}">Créer un article</a>
+        @endauth
 
-        <main class="page-accueil">
+            <h1>Liste des articles</h1>
 
-<a href="{{ route('articles.create') }}" class="bouton-ajout-article">
-    Ajouter un article
-</a>
+            {{-- Formulaire de filtres --}}
+            <form method="GET" action="{{ route('articles') }}">
+                <select name="rythme_id">
+                    <option value="">-- Rythme --</option>
+                    @foreach($rythmes as $r)
+                        <option value="{{ $r->id }}" {{ request('rythme_id') == $r->id ? 'selected' : '' }}>{{ $r->texte }}</option>
+                    @endforeach
+                </select>
 
+                <select name="accessibilite_id">
+                    <option value="">-- Accessibilité --</option>
+                    @foreach($accessibilites as $a)
+                        <option value="{{ $a->id }}" {{ request('accessibilite_id') == $a->id ? 'selected' : '' }}>{{ $a->texte }}</option>
+                    @endforeach
+                </select>
 
+                <select name="conclusion_id">
+                    <option value="">-- Conclusion --</option>
+                    @foreach($conclusions as $c)
+                        <option value="{{ $c->id }}" {{ request('conclusion_id') == $c->id ? 'selected' : '' }}>{{ $c->texte }}</option>
+                    @endforeach
+                </select>
 
+                <button type="submit">Filtrer</button>
+                <a href="{{ route('articles') }}">Effacer</a>
+            </form>
 
-            <section class="grille-articles">
+            <div>
                 @forelse($articles as $article)
                     <x-card-article :article="$article" />
                 @empty
                     <p>Aucun article disponible pour le moment.</p>
                 @endforelse
-            </section>
+            </div>
 
-        </main>
-
+            {{ $articles->links() }}
     @endsection
 </x-layout.app>
