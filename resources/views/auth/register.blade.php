@@ -1,4 +1,4 @@
-@extends("components.layout.app")
+<x-layout.app title="Inscription">
 
 @section('contenu')
     <form action="{{route("register")}}" method="post">
@@ -12,3 +12,4 @@
     Déjà un compte ? <a href="{{route("login")}}">Connectez vous</a>
 
 @endsection
+</x-layout.app>
