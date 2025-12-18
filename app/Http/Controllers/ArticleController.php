@@ -39,11 +39,10 @@ class ArticleController extends Controller
 
     public function create()
     {
-        $rythmes = Rythme::all();
-        $accessibilites = Accessibilite::all();
-        $conclusions = Conclusion::all();
-
-        return view('articles.create', compact('rythmes', 'accessibilites', 'conclusions'));
+        return view('articles.create')
+            ->with('rythmes', Rythme::all())
+            ->with('accessibilites', Accessibilite::all())
+            ->with('conclusions', Conclusion::all());
     }
 
 
