@@ -131,6 +131,11 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
+        // Si jamais l'utilisateur tape l'url d'un article désactivé il faut l'empêcher de le voir sauf si c'est l'auteur donc
+        if (!$article->en_ligne && (!auth().check() || auth().id()!=$article->user_id)){
+            return redirect()->route('articles.index')->with('error', "Cet article n'est pas encore activé, mais bien essayé lol.");
+        }
+
         // Charger les commentaires et leurs auteurs
         $article->load('avis.user');
 
