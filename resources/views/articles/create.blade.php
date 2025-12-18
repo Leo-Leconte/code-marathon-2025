@@ -1,19 +1,7 @@
 @extends('components.layout.app')
-
 @section('contenu')
     <h1>Nouvel article</h1>
 
-    @if ($errors->any())
-        <div>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    {{-- Formulaire  --}}
     <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
@@ -29,42 +17,29 @@
 
         <p>Son (Média) : <input type="file" name="media" required></p>
 
-        {{-- MENUS DÉROULANTS (Récupérés de la BDD) --}}
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+        <p>Rythme :
+            <select name="rythme_id" required>
+                @foreach($rythmes as $rythme)
+                    <option value="{{ $rythme->id }}">{{ $rythme->nom }}</option>
+                @endforeach
+            </select>
+        </p>
 
-            {{-- Rythme --}}
-            <div class="form-group">
-                <label class="form-label">Rythme</label>
-                <select name="rythme_id" class="form-select" required>
-                    <option value="">Choisir...</option>
-                    @foreach($rythmes as $rythme)
-                        <option value="{{ $rythme->id }}">{{ $rythme->nom }}</option>
-                    @endforeach
-                </select>
-            </div>
+        <p>Accessibilité :
+            <select name="accessibilite_id" required>
+                @foreach($accessibilites as $acc)
+                    <option value="{{ $acc->id }}">{{ $acc->nom }}</option>
+                @endforeach
+            </select>
+        </p>
 
-            {{-- Accessibilité --}}
-            <div class="form-group">
-                <label class="form-label">Accessibilité</label>
-                <select name="accessibilite_id" class="form-select" required>
-                    <option value="">Choisir...</option>
-                    @foreach($accessibilites as $acc)
-                        <option value="{{ $acc->id }}">{{ $acc->nom }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            {{-- Conclusion --}}
-            <div class="form-group">
-                <label class="form-label">Conclusion</label>
-                <select name="conclusion_id" class="form-select" required>
-                    <option value="">Choisir...</option>
-                    @foreach($conclusions as $concl)
-                        <option value="{{ $concl->id }}">{{ $concl->nom }}</option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
+        <p>Conclusion :
+            <select name="conclusion_id" required>
+                @foreach($conclusions as $concl)
+                    <option value="{{ $concl->id }}">{{ $concl->nom }}</option>
+                @endforeach
+            </select>
+        </p>
 
         <p><input type="checkbox" name="en_ligne" value="1"> Activer (en ligne)</p>
 
