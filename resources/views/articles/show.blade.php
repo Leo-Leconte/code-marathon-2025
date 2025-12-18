@@ -1,6 +1,6 @@
 <x-layout.app :title="$article->titre ?? 'Article'">
     @section('contenu')
-        <div class="page-article">
+        <article class="page-article">
             @if(!empty($article->image))
                 <div class="banniere-article">
                     <img src="{{ asset($article->image) }}" alt="Image de l'article">
@@ -16,7 +16,7 @@
                         <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
+                            <button type="submit">
                                 Supprimer
                             </button>
                         </form>
