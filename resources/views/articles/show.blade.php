@@ -15,10 +15,10 @@
                 <div class="col-gauche">
                     {{-- actions --}}
                     <div class="actions-article">
+                        @auth
                         <a href="{{ route('articles.edit', ['article' => $article->id]) }}" class="btn-annuler">
                             Modifier
                         </a>
-
                         <form
                             action="{{ route('articles.destroy', ['article' => $article->id]) }}"
                             method="POST"
@@ -29,6 +29,7 @@
                             @method('DELETE')
                             <button type="submit" class="btn-supprimer">Supprimer</button>
                         </form>
+                        @endauth
                     </div>
 
                     <h1 class="titre-article">{{ $article->titre ?? 'Titre manquant' }}</h1>
