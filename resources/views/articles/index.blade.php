@@ -7,7 +7,7 @@
             <h1>Liste des articles</h1>
 
             {{-- Formulaire de filtres --}}
-            <form method="GET" action="{{ route('articles') }}" style="display:flex; gap:8px; align-items:center; margin-bottom: 12px;">
+            <form method="GET" action="{{ route('articles') }}">
                 <select name="rythme_id">
                     <option value="">-- Rythme --</option>
                     @foreach($rythmes as $r)
@@ -30,7 +30,7 @@
                 </select>
 
                 <button type="submit">Filtrer</button>
-                <a href="{{ route('articles') }}" style="margin-left:8px;">Effacer</a>
+                <a href="{{ route('articles') }}">Effacer</a>
             </form>
 
             <div>

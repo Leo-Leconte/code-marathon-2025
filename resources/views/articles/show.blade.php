@@ -64,6 +64,7 @@
 
             {{-- Rythme--}}
             <div class="caracteristiques">
+
                 <p>Rythme :</p>
                 <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
                     <x-caracteristique-badge :article="$article" key="rythme.texte"/>
