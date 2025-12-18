@@ -1,16 +1,23 @@
 <x-layout.app title="Rédacteurs">
     @section('contenu')
-        <div>
-            <h1>Nos rédacteurs</h1>
-            <p>Découvrez tous les rédacteurs de notre plateforme.</p>
+        <main class="page-redacteurs">
 
-            <div>
+            <header class="entete-redacteurs">
+                <h1 class="titre-redacteurs">Nos rédacteurs</h1>
+                <p class="sous-texte-redacteurs">
+                    Découvrez tous les rédacteurs de notre plateforme.
+                </p>
+
+            </header>
+
+            <section class="grille-redacteurs">
                 @forelse($users as $user)
                     <x-card-redacteur :user="$user" />
                 @empty
-                    <p>Aucun rédacteur trouvé pour le moment.</p>
+                    <p class="texte-vide">Aucun rédacteur trouvé pour le moment.</p>
                 @endforelse
-            </div>
-        </div>
+            </section>
+
+        </main>
     @endsection
 </x-layout.app>
