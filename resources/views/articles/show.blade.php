@@ -11,20 +11,14 @@
             @endif
 
             <div class="contenu-article">
-                {{-- COLONNE GAUCHE --}}
                 <div class="col-gauche">
-                    {{-- actions --}}
+                    {{-- Modification & supression --}}
                     <div class="actions-article">
                         <a href="{{ route('articles.edit', ['article' => $article->id]) }}" class="btn-annuler">
                             Modifier
                         </a>
 
-                        <form
-                            action="{{ route('articles.destroy', ['article' => $article->id]) }}"
-                            method="POST"
-                            onsubmit="return confirm('Supprimer cet article ?')"
-                            style="display:inline;"
-                        >
+                        <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn-supprimer">Supprimer</button>
