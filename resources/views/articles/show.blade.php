@@ -21,7 +21,8 @@
                             </button>
                         </form>
                     </div>
-
+                </div>
+            </div>
             <hr>
 
             {{-- Titre --}}
