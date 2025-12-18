@@ -8,6 +8,7 @@
     <div class="liens">
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles') }}">Articles</a>
+        <a href="{{ route('user.redacteurs') }}">Redacteurs</a>
         <a href="{{ route('contact') }}">Contact</a>
     </div>
 
