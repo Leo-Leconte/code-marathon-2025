@@ -64,9 +64,20 @@
 
             {{-- Rythme--}}
             <div class="caracteristiques">
-                <p>Rythme :</p> <x-caracteristique-badge :article="$article" key="rythme.texte"/>
-                <p>Accessibilité :</p> <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
-                <p>Conclusion :</p> <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+                <p>Rythme :</p>
+                <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="rythme.texte"/>
+                </a>
+
+                <p>Accessibilité :</p>
+                <a href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
+                </a>
+
+                <p>Conclusion :</p>
+                <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
+                    <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+                </a>
             </div>
 
             <p>Publié le {{ optional($article->created_at)->format('d/m/Y') ?? 'date inconnue' }}</p>
