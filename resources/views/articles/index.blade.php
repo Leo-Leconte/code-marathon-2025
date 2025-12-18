@@ -3,14 +3,16 @@
         <main class="page-accueil">
 
             <div>
-                <h1>Liste des articles</h1>
+                <h1 class="titre-section">Liste des articles</h1>
 
-                @auth
-                    <a href="{{ route('articles.create') }}" class="bouton-creer">
-                        Créer un article
-                    </a>
-                @endauth
             </div>
+
+            {{-- bouton ajout article (au-dessus de la barre de filtres) --}}
+            @auth
+                <a href="{{ route('articles.create') }}" class="bouton-ajout-article">
+                    Ajoute ton propre article !
+                </a>
+            @endauth
 
             {{-- FORMULAIRE DE FILTRES --}}
             <form method="GET" action="{{ route('articles') }}" class="barre-filtres">
@@ -55,7 +57,6 @@
             {{-- LA GRILLE D'ARTICLES --}}
             <div class="grille-articles">
                 @forelse($articles as $article)
-                    {{-- C'est ici qu'on appelle le composant carte --}}
                     <x-card-article :article="$article" />
                 @empty
                     <p>Aucun article disponible pour le moment.</p>
@@ -68,6 +69,7 @@
                     {{ $articles->links() }}
                 @endif
             </div>
+
         </main>
     @endsection
 </x-layout.app>

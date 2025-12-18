@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\AvisController;
 use App\Http\Controllers\LikeController;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
@@ -56,6 +57,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
     Route::delete('/user/{user}', [UserController::class, 'destroy'])->name('user.destroy');
 });
+
+// ajouter un commentaire
+Route::post('/articles/{article}/commentaires', [AvisController::class, 'store'])
+    ->middleware('auth')
+    ->name('articles.commentaires.store');
 
 Route::post('/article/{article}/like', [LikeController::class, 'toggle'])
     ->middleware('auth')

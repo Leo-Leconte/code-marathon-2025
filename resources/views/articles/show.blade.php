@@ -10,34 +10,6 @@
                 </div>
             @endif
 
-            {{-- bouton ajout article (au-dessus de la barre de filtres) --}}
-            <a href="{{ route('articles.create') }}" class="bouton-ajout-article">
-                Ajoute ton propre article !
-            </a>
-
-            {{-- barre de filtres --}}
-            <div class="barre-filtres">
-                <span class="label-filtre">Afficher votre recherche :</span>
-
-                <div class="filtres">
-                    <a class="filtre" href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
-                        Accessibilité ▼
-                    </a>
-
-                    <a class="filtre" href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
-                        Rythme ▼
-                    </a>
-
-                    <a class="filtre" href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
-                        Conclusion ▼
-                    </a>
-
-                    <a class="filtre" href="{{ route('articles', ['tri' => 'recents']) }}">
-                        Les plus récents ▼
-                    </a>
-                </div>
-            </div>
-
             <div class="contenu-article">
                 {{-- COLONNE GAUCHE --}}
                 <div class="col-gauche">
@@ -98,35 +70,34 @@
                     <div class="liste-carac">
                         <div class="ligne-carac">
                             <i class='bx bx-signal-5'></i>
-                            <p>{{ $article->rythme->nom ?? 'Non défini' }}</p>
+                            <p>
+                                <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
+                                    <x-caracteristique-badge :article="$article" key="rythme.texte"/>
+                                </a>
+                            </p>
                         </div>
 
                         <div class="ligne-carac">
                             <i class='bx bx-headphone'></i>
-                            <p>{{ $article->accessibilite->nom ?? 'Non défini' }}</p>
+                            <p>
+                                <a href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
+                                    <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
+                                </a>
+                            </p>
+                        </div>
+
+                        <div class="ligne-carac">
+                            <i class='bx bx-check-circle'></i>
+                            <p>
+                                <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
+                                    <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
+                                </a>
+                            </p>
                         </div>
                     </div>
 
                     <div class="bloc-texte">
                         {!! nl2br(e($article->texte ?? '')) !!}
-                    </div>
-
-                    {{-- badges (si tu veux les garder) --}}
-                    <div class="caracteristiques">
-                        <p>Rythme :</p>
-                        <a href="{{ route('articles', ['rythme_id' => optional($article->rythme)->id]) }}">
-                            <x-caracteristique-badge :article="$article" key="rythme.texte"/>
-                        </a>
-
-                        <p>Accessibilité :</p>
-                        <a href="{{ route('articles', ['accessibilite_id' => optional($article->accessibilite)->id]) }}">
-                            <x-caracteristique-badge :article="$article" key="accessibilite.texte"/>
-                        </a>
-
-                        <p>Conclusion :</p>
-                        <a href="{{ route('articles', ['conclusion_id' => optional($article->conclusion)->id]) }}">
-                            <x-caracteristique-badge :article="$article" key="conclusion.texte"/>
-                        </a>
                     </div>
 
                     <p class="infos-article">
@@ -150,6 +121,22 @@
                         @else
                             <p class="texte-vide">Aucun commentaire pour cet article.</p>
                         @endif
+
+                        {{-- ajout commentaire --}}
+                        @auth
+                            <form class="form-commentaire" action="{{ route('articles.commentaires.store', $article) }}" method="POST">
+                                @csrf
+
+                                <textarea
+                                    name="contenu"
+                                    rows="4"
+                                    required
+                                    placeholder="Écrivez votre commentaire..."
+                                ></textarea>
+
+                                <button type="submit">Publier</button>
+                            </form>
+                        @endauth
                     </div>
 
                     {{-- si tu as "articles similaires" dans ta maquette, tu peux ajouter un autre bloc ici --}}
