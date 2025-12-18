@@ -27,29 +27,43 @@ class ArticleController extends Controller
 
     public function index(Request $request)
     {
-        // Charger les options pour les filtres (pour construire la liste dans la vue)
-        $rythmes = Rythme::orderBy('texte')->get();
-        $accessibilites = Accessibilite::orderBy('texte')->get();
-        $conclusions = Conclusion::orderBy('texte')->get();
+        // 1. Début de la requête
+        $query = Article::query();
+        // (Ajoutez ->with('...') si besoin pour optimiser)
 
-        // Construire la query avec eager-loading
-        $query = Article::with(['rythme','accessibilite','conclusion','editeur']);
-
-        // Filtrage par *_id (plus robuste)
+        // 2. Filtres (basés sur les noms de vos select dans la vue)
         if ($request->filled('rythme_id')) {
-            $query->where('rythme_id', $request->input('rythme_id'));
+            $query->where('rythme_id', $request->get('rythme_id'));
         }
         if ($request->filled('accessibilite_id')) {
-            $query->where('accessibilite_id', $request->input('accessibilite_id'));
+            $query->where('accessibilite_id', $request->get('accessibilite_id'));
         }
         if ($request->filled('conclusion_id')) {
-            $query->where('conclusion_id', $request->input('conclusion_id'));
+            $query->where('conclusion_id', $request->get('conclusion_id'));
         }
 
-        // Pagination + conserver la query string (utile pour liens de pagination)
-        $articles = $query->where('en_ligne', true)->latest()->paginate(12)->withQueryString();
+        // 3. Gestion du TRI (Ajouté ici)
+        if ($request->get('sort') === 'alpha_asc') {
+            $query->orderBy('titre', 'asc');
+        }
+        elseif ($request->get('sort') === 'alpha_desc') {
+            $query->orderBy('titre', 'desc');
+        }
+        else {
+            // Par défaut
+            $query->latest();
+        }
 
-        return view('articles.index', compact('articles','rythmes','accessibilites','conclusions'));
+        // 4. Récupération des données
+        $articles = $query->paginate(10); // ou ->get()
+
+        // 5. Retour vers la vue avec toutes les options
+        return view('articles.index', [
+            'articles' => $articles,
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all()
+        ]);
     }
 
     public function create()
