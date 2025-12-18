@@ -239,7 +239,4 @@
                     @endforeach
                 </div>
             </div>
-        @endif
-
-    </div>
 @endsection
