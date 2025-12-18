@@ -55,29 +55,29 @@
                         <p class="texte-vide">Cet utilisateur n'a pas encore aimé d'articles.</p>
                     @else
                         <div class="liste-lignes">
-                            @foreach($articlesAimes as $article)
-                            <x-card-article :article="$article" />
-                                <a class="ligne-article" href="{{ route('article.show', $article->id) }}">
-                                    <div class="mini-image">
-                                        @if($article->image)
-                                            <img src="{{ asset($article->image) }}" alt="img">
-                                        @else
-                                            <div class="mini-image-vide">?</div>
-                                        @endif
-                                    </div>
+    @foreach($articlesAimes as $article)
+        <a class="ligne-article" href="{{ route('article.show', $article->id) }}">
+            <div class="mini-image">
+                @if($article->image)
+                    <img src="{{ asset($article->image) }}" alt="img">
+                @else
+                    <div class="mini-image-vide">?</div>
+                @endif
+            </div>
 
-                                    <div class="ligne-texte">
-                                        <div class="ligne-titre">{{ $article->titre }}</div>
-                                        <div class="ligne-resume">{{ Str::limit($article->resume, 60) }}</div>
-                                    </div>
+            <div class="ligne-texte">
+                <div class="ligne-titre">{{ $article->titre }}</div>
+                <div class="ligne-resume">{{ Str::limit($article->resume, 60) }}</div>
+            </div>
 
-                                    <div class="ligne-icones">
-                                        <i class='bx bx-like'></i>
-                                        <i class='bx bx-dislike'></i>
-                                    </div>
-                                </a>
-                            @endforeach
-                        </div>
+            <div class="ligne-icones">
+                <i class='bx bx-like'></i>
+                <i class='bx bx-dislike'></i>
+            </div>
+        </a>
+    @endforeach
+</div>
+
                     @endif
                 </div>
             </div>
