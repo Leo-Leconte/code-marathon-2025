@@ -2,6 +2,7 @@
     @section('contenu')
         <article>
             {{-- Modification & supression --}}
+            @auth
             <div>
                 <a href="{{ route('articles.edit', ['article' => $article->id]) }}">Modifier</a>
 
@@ -13,6 +14,7 @@
                     </button>
                 </form>
             </div>
+            @endauth
 
             <hr>
 
