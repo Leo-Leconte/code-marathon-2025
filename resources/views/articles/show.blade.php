@@ -2,6 +2,7 @@
     @section('contenu')
         <article>
             {{-- Modification & supression --}}
+            @auth
             <div>
                 <a href="{{ route('articles.edit', ['article' => $article->id]) }}">Modifier</a>
 
@@ -13,11 +14,17 @@
                     </button>
                 </form>
             </div>
+            @endauth
 
             <hr>
 
             {{-- Titre --}}
             <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
+
+            <p>
+                {{--  vue avec ou sans s --}}
+                {{ $article->nb_vues }} vue{{ $article->nb_vues > 1 ? 's' : '' }}
+            </p>
 
             {{-- Image --}}
             @if(!empty($article->image))

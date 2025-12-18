@@ -1,8 +1,10 @@
 <x-layout.app title="Liste des articles">
     @section('contenu')
-        <a href="{{ route('articles.create') }}">Créer un article</a>
-        <h1>Liste des articles</h1>
+        @auth
+            <a href="{{ route('articles.create') }}">Créer un article</a>
+        @endauth
 
+            <h1>Liste des articles</h1>
     <div>
         @forelse($articles as $article)
             <x-card-article :article="$article" />
