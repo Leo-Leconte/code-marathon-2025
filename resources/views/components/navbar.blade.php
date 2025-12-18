@@ -1,12 +1,13 @@
 <nav class="navigation">
     <div class="logo">
+    <a href="{{ route('accueil') }}">
         <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Motown Avenue">
+    </a>
     </div>
 
     <div class="liens">
         <a href="{{ route('accueil') }}">Accueil</a>
         <a href="{{ route('articles') }}">Articles</a>
-        <a href="{{ route('test-vite') }}">Test Vite</a>
         <a href="{{ route('contact') }}">Contact</a>
     </div>
 

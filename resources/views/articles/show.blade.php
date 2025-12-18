@@ -1,20 +1,26 @@
 <x-layout.app :title="$article->titre ?? 'Article'">
     @section('contenu')
-        <article>
-            {{-- Modification & supression --}}
-            @auth
-            <div>
-                <a href="{{ route('articles.edit', ['article' => $article->id]) }}">Modifier</a>
+        <div class="page-article">
+            @if(!empty($article->image))
+                <div class="banniere-article">
+                    <img src="{{ asset($article->image) }}" alt="Image de l'article">
+                </div>
+            @endif
 
-                <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
-                        Supprimer
-                    </button>
-                </form>
-            </div>
-            @endauth
+            <div class="contenu-article">
+                <div class="col-gauche">
+                    {{-- Modification & supression --}}
+                    <div class="actions-article">
+                        <a href="{{ route('articles.edit', ['article' => $article->id]) }}">[ Modifier ]</a>
+
+                        <form action="{{ route('articles.destroy', ['article' => $article->id]) }}" method="POST" onsubmit="return confirm('Supprimer cet article ?')" style="display: inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" style="background: none; border: none; color: red; text-decoration: underline; cursor: pointer;">
+                                Supprimer
+                            </button>
+                        </form>
+                    </div>
 
             <hr>
 
