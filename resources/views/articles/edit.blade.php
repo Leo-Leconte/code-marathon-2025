@@ -39,71 +39,58 @@
                         <p class="label-create">Photo d'accroche :</p>
 
                         <label class="upload-box" for="image">
-                            <div class="upload-icone">
+                            <span class="upload-icone">
                                 <i class='bx bx-image'></i>
-                            </div>
-                            <div class="upload-texte">
-                                <p class="upload-titre">Glisser et déposer</p>
-                                <p class="upload-sous">ou cliquer pour uploader</p>
-                            </div>
+                            </span>
+                            <span class="upload-texte">
+                                <span class="upload-titre">Glisser et déposer</span>
+                                <span class="upload-sous">ou cliquer pour uploader</span>
+                            </span>
                         </label>
 
                         <input class="input-file" type="file" id="image" name="image" accept="image/*">
                     </div>
 
                     <div class="bloc-upload">
-                        <p class="label-create">Média Son (MP5/WAV)</p>
+                        <p class="label-create">Média Son (MP3/WAV)</p>
 
                         <label class="upload-box upload-son" for="media">
-                            <div class="upload-icone">
+                            <span class="upload-icone">
                                 <i class='bx bx-music'></i>
-                            </div>
-                            <div class="upload-texte">
-                                <p class="upload-titre">Glisser et déposer</p>
-                                <p class="upload-sous">ou cliquer pour uploader</p>
-                            </div>
+                            </span>
+                            <span class="upload-texte">
+                                <span class="upload-titre">Glisser et déposer</span>
+                                <span class="upload-sous">ou cliquer pour uploader</span>
+                            </span>
                         </label>
 
                         <input class="input-file" type="file" id="media" name="media" accept="audio/*">
                     </div>
 
-        <div>
-            <p>Image :</p>
-            @php
-                $urlImg = $article->image;
-                if ($urlImg && !str_starts_with($urlImg, 'http') && !str_starts_with($urlImg, '/')) {
-                    $urlImg = asset('storage/' . $urlImg);
-                } elseif ($urlImg && str_starts_with($urlImg, '/')) {
-                    $urlImg = asset($urlImg);
-                }
-            @endphp
+                    {{-- Aperçu Image --}}
+                    @php
+                        $urlImg = $article->image;
+                        if ($urlImg && !str_starts_with($urlImg, 'http') && !str_starts_with($urlImg, '/')) {
+                            $urlImg = asset('storage/' . $urlImg);
+                        } elseif ($urlImg && str_starts_with($urlImg, '/')) {
+                            $urlImg = asset($urlImg);
+                        }
+                    @endphp
 
-            @if($urlImg)
-                <img src="{{ $urlImg }}" alt="Aperçu">
-            @endif
-            <input type="file" name="image" accept="image/*">
-        </div>
+                    @if($urlImg)
+                        <div class="apercu-media">
+                            <p class="label-create">Aperçu image actuelle :</p>
+                            <img src="{{ $urlImg }}" alt="Aperçu">
+                        </div>
+                    @endif
 
-        <div>
-            <p>Média :</p>
-            @if($article->media)
-                <small style="display:block; margin-bottom:5px;">Fichier : {{ basename($article->media) }}</small>
-            @endif
-            <input type="file" name="media" accept="audio/*">
-        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
+                    {{-- Aperçu Média --}}
+                    @if($article->media)
+                        <div class="apercu-media">
+                            <p class="label-create">Fichier média actuel :</p>
+                            <small>{{ basename($article->media) }}</small>
+                        </div>
+                    @endif
                     <div class="bloc-champ">
                         <p class="label-create">Rythme :</p>
                         <div class="select-create">
