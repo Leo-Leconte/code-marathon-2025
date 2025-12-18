@@ -1,41 +1,56 @@
 @extends('components.layout.app')
 
 @section('contenu')
-    <div class="container mx-auto px-4 py-8 max-w-lg">
-        <div class="bg-white shadow rounded-lg p-6">
-            <h1 class="text-2xl font-bold mb-6">Modifier mon profil</h1>
+    <div class="page-edit-profil">
 
-            {{-- Formulaire de modification --}}
-            <form action="{{ route('user.update', $user->id) }}" method="POST" class="space-y-4">
-                @csrf
-                @method('PUT')
+        <h1 class="titre-edit-profil">Modifier mon profil</h1>
 
-                <div>
-                    <label class="block text-gray-700">Nom</label>
-                    <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full border rounded p-2">
+        <div class="edit-profil-grille">
+            <div class="edit-profil-col">
+                <div class="bloc-edit-profil">
+                    <h2 class="titre-bloc-edit">Informations</h2>
+
+                    <form action="{{ route('user.update', $user->id) }}" method="POST" class="form-edit-profil">
+                        @csrf
+                        @method('PUT')
+
+                        <div class="edit-champ">
+                            <label class="edit-label">Nom</label>
+                            <input type="text" name="name" value="{{ old('name', $user->name) }}" class="edit-input">
+                        </div>
+
+                        <div class="edit-champ">
+                            <label class="edit-label">Email</label>
+                            <input type="email" name="email" value="{{ old('email', $user->email) }}" class="edit-input">
+                        </div>
+
+                        <button type="submit" class="btn-edit-profil">
+                            Enregistrer les modifications
+                        </button>
+                    </form>
                 </div>
+            </div>
 
-                <div>
-                    <label class="block text-gray-700">Email</label>
-                    <input type="email" name="email" value="{{ old('email', $user->email) }}" class="w-full border rounded p-2">
+            <div class="edit-profil-col">
+                <div class="bloc-edit-profil bloc-danger">
+                    <h2 class="titre-bloc-edit titre-danger">Zone de danger</h2>
+
+                    <p class="texte-danger">
+                        Attention : la suppression de votre compte est définitive.
+                    </p>
+
+                    <form action="{{ route('user.destroy', $user->id) }}" method="POST"
+                          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer votre compte définitivement ?');">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit" class="btn-supprimer-compte">
+                            Supprimer mon compte
+                        </button>
+                    </form>
                 </div>
-
-                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
-                    Enregistrer les modifications
-                </button>
-            </form>
-
-            <hr class="my-8">
-
-            {{-- Zone de danger : Suppression --}}
-            <h2 class="text-xl font-bold text-red-600 mb-4">Zone de danger</h2>
-            <form action="{{ route('user.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer votre compte définitivement ?');">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="w-full bg-red-100 text-red-700 border border-red-300 py-2 rounded hover:bg-red-200">
-                    Supprimer mon compte
-                </button>
-            </form>
+            </div>
         </div>
+
     </div>
 @endsection
