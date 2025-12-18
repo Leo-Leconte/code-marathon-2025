@@ -1,23 +1,42 @@
-<nav>
-    <a href="{{route('accueil')}}">Accueil</a>
-    <a href="{{route('articles')}}">Articles</a>
-    <a href="{{route('test-vite')}}">Test Vite</a>
-    <a href="{{route('contact')}}">Contact</a> {{-- J'ai corrigé le lien contact aussi si la route existe --}}
+<nav class="navigation">
+    <div class="logo">
+    <a href="{{ route('accueil') }}">
+        <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Motown Avenue">
+    </a>
+    </div>
 
-    @auth
-        <a href="{{ route('user.show', Auth::user()) }}">{{ Auth::user()->name }}</a>
+    <div class="liens">
+        <a href="{{ route('accueil') }}">Accueil</a>
+        <a href="{{ route('articles') }}">Articles</a>
+        <a href="{{ route('contact') }}">Contact</a>
+    </div>
 
-        <a href="{{route("logout")}}"
-           onclick="document.getElementById('logout').submit(); return false;">Logout</a>
-        <form id="logout" action="{{route("logout")}}" method="post">
-            @csrf
-        </form>
-    @else
-        <a href="{{route("login")}}">Login</a>
-        <a href="{{route("register")}}">Register</a>
-    @endauth
-    <form action="{{ route('search') }}" method="GET" class="flex items-center ml-4">
-        <input type="text" name="q" placeholder="Rechercher..." class="border rounded-l px-2 py-1 text-black">
-        <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded-r">🔍</button>
+    <form action="{{ route('search') }}" method="GET" class="recherche">
+<span class="icone-recherche">
+    <i class="bx bx-search"></i>
+</span>
+
+        <input type="text" name="q" placeholder="Recherche...">
     </form>
+
+    <div class="actions">
+        @auth
+            <a href="{{ route('user.show', Auth::user()) }}" class="bouton-inscription">
+                {{ Auth::user()->name }}
+            </a>
+
+            <a href="{{ route('logout') }}"
+               onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+               class="bouton-inscription">
+                Logout
+            </a>
+
+            <form id="logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+            </form>
+        @else
+            <a href="{{ route('login') }}" class="bouton-inscription">Login</a>
+            <a href="{{ route('register') }}" class="bouton-inscription">Register</a>
+        @endauth
+    </div>
 </nav>

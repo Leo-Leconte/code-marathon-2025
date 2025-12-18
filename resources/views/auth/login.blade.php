@@ -1,12 +1,36 @@
-@extends("components.layout.app")
-
+<x-layout.app title="Connexion">
 @section('contenu')
 
-    <form action="{{route("login")}}" method="post">
+<div class="page-connexion">
+
+    <h1 class="titre-connexion">Connexion</h1>
+
+    <form class="carte-connexion" action="{{ route('login') }}" method="post">
         @csrf
-        <input type="email" name="email" required placeholder="Email"/><br/>
-        <input type="password" name="password" required placeholder="password"/><br/>
-        Remember me<input type="checkbox" name="remember"/><br/>
-        <input type="submit"/><br/>
+
+        <label class="label-champ">Votre email</label>
+        <div class="champ-icone">
+            <input type="email" name="email" required placeholder="example@gmail.com">
+        </div>
+
+        <a href="{{ route('register') }}" class="lien-secondaire">
+            Créez votre compte
+        </a>
+
+        <label class="label-champ">Votre mot de passe</label>
+        <div class="champ-icone">
+            <input type="password" name="password" required placeholder="Mot de passe">
+        </div>
+
+        <a href="#" class="lien-secondaire">
+            Mot de passe oublié ?
+        </a>
+
+        <button type="submit" class="bouton-principal">
+            Se connecter
+        </button>
     </form>
+</div>
+
 @endsection
+</x-layout.app>

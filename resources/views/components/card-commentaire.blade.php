@@ -6,15 +6,8 @@
 
     @if($c)
         <div class="comment-header">
-            @if(isset($c->user) && !empty($c->user->avatar))
-                <img class="comment-avatar" src="{{ asset('storage/articles' . $c->user->avatar) }}" alt="Avatar de {{ $c->user->name }}">
-            @else
-                <img class="comment-avatar" src="{{ asset('images/default-avatar.png') }}" alt="Avatar">
-            @endif
-            <div class="comment-meta">
-                <strong>{{ $c->user->name ?? ($c->auteur ?? 'Anonyme') }}</strong>
-                <span class="comment-date">{{ optional($c->created_at)->format('d/m/Y H:i') }}</span>
-            </div>
+            <x-card-user :user="$c->user" />
+            <span class="comment-date">{{ $c->created_at ? $c->created_at->format('d/m/Y H:i') : '' }}</span>
         </div>
 
         <div class="comment-body">
