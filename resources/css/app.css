@@ -2361,3 +2361,24 @@ a {
     text-decoration: none;
     opacity: 0.9;
 }
+
+/* articles similaires (4) */
+.grille-similaires-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.col-droite .carte-populaire {
+    height: 140px;
+}
+
+.col-droite .texte-article {
+    font-size: 11px;
+    padding: 12px 12px;
+}
+
+.col-droite .icone-fleche {
+    font-size: 30px;
+}

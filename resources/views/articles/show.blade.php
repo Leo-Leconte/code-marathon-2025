@@ -139,44 +139,20 @@
                         @endauth
                     </div>
 
-                    {{-- si tu as "articles similaires" dans ta maquette, tu peux ajouter un autre bloc ici --}}
-                    {{-- <div class="bloc-droite"> ... </div> --}}
+                    @if(isset($articlesSimilaires) && $articlesSimilaires->count())
+                        <div class="bloc-droite">
+                            <h2 class="titre-bloc">Articles en rapport</h2>
+
+                            {{-- grille 2x2 --}}
+                            <div class="grille-similaires-4">
+                                @foreach($articlesSimilaires->take(4) as $similaire)
+                                    <x-card-article :article="$similaire" />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
-        <x-card-like-button :article="$article" />
-
-        <section>
-            <h3>Ajouter un commentaire</h3>
-
-            <form action="{{ route('articles.commentaires.store', $article) }}" method="POST">
-                @csrf
-
-                <textarea
-                        name="contenu"
-                        rows="4"
-                        required
-                        placeholder="Écrivez votre commentaire..."
-                ></textarea>
-
-                <button type="submit">
-                    Publier
-                </button>
-            </form>
-        </section>
-
-        @if(isset($articlesSimilaires) && $articlesSimilaires->count())
-            <div class="bloc-droite">
-                <h2 class="titre-bloc">Articles en rapport</h2>
-
-                <div class="liste-articles-similaires">
-                    @foreach($articlesSimilaires as $similaire)
-                        <x-card-article :article="$similaire" />
-                    @endforeach
-                </div>
-            </div>
-        @endif
-
-
     @endsection
 </x-layout.app>
