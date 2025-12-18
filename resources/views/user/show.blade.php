@@ -2,6 +2,7 @@
 
 @section('contenu')
     <div>
+        {{-- 1. EN-TÊTE DU PROFIL --}}
         <div>
             <div>
                 <div>
@@ -17,6 +18,7 @@
                 <x-follow-button :user="$user" :estDejaSuivi="$estDejaSuivi"/>
             </div>
 
+            {{-- Statistiques --}}
             <div>
                 <div>
                     <x-stat-badge :user="$user" :value="$nbSuiveurs" string="Abonnés" route="user.followers"/>
@@ -27,6 +29,7 @@
             </div>
             <div>
             <div>
+                {{-- COLONNE GAUCHE (1/3) : Préférences --}}
                 <div>
                     <h2>Ses préférences</h2>
 
@@ -44,7 +47,7 @@
                 </div>
             </div>
                 @if(isset($brouillons) && $brouillons->isNotEmpty())
-
+                    {{-- COLONNE DROITE (2/3) : Articles --}}
                     <div>
                         <h2>Mes articles en cours de rédaction</h2>
                         <p>
@@ -60,6 +63,7 @@
 
                 @endif
                 <div>
+                    {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
                     <h2>Articles aimés</h2>
 
                     @if($articlesAimes->isEmpty())
@@ -67,22 +71,7 @@
                     @else
                         <div>
                             @foreach($articlesAimes as $article)
-                                <div>
-                                    @if($article->image)
-                                        <img src="{{ asset($article->image) }}" alt="img">
-                                    @else
-                                        <div>?</div>
-                                    @endif
-
-                                    <div>
-                                        <a href="{{ route('article.show', $article->id) }}">
-                                            {{ $article->titre }}
-                                        </a>
-                                        <p>
-                                            {{ Str::limit($article->resume, 60) }}
-                                        </p>
-                                    </div>
-                                </div>
+                                <x-card-article :article="$article" />
                             @endforeach
                         </div>
                     @endif

@@ -128,4 +128,24 @@ class ArticleController extends Controller
 
         return redirect()->route('accueil')->with('status', 'Article supprimé !');
     }
+
+    public function show(Article $article)
+    {
+        // Charger les commentaires et leurs auteurs
+        $article->load('avis.user');
+
+        // Comptage des vues (1 fois par session)
+        $viewed = session()->get('viewed_articles', []);
+
+        if (!in_array($article->id, $viewed)) {
+            $article->increment('nb_vues');
+            $article->refresh();
+
+            $viewed[] = $article->id;
+            session()->put('viewed_articles', $viewed);
+        }
+
+        return view('articles.show', compact('article'));
+    }
+
 }

@@ -21,6 +21,11 @@
             {{-- Titre --}}
             <h1>{{ $article->titre ?? 'Titre manquant' }}</h1>
 
+            <p>
+                {{--  vue avec ou sans s --}}
+                {{ $article->nb_vues }} vue{{ $article->nb_vues > 1 ? 's' : '' }}
+            </p>
+
             {{-- Image --}}
             @if(!empty($article->image))
                 <div>
