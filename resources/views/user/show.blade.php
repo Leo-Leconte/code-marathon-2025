@@ -91,31 +91,15 @@
                 @endif
 
                 {{-- 3. ARTICLES AIMÉS / PUBLIÉS --}}
-                <div class="bg-white shadow rounded-lg p-6">
-                    <h2 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">Articles aimés</h2>
+                <div>
+                    <h2>Articles aimés</h2>
 
                     @if($articlesAimes->isEmpty())
-                        <p class="text-gray-500 italic">Cet utilisateur n'a pas encore aimé d'articles.</p>
+                        <p>Cet utilisateur n'a pas encore aimé d'articles.</p>
                     @else
-                        <div class="grid gap-4">
+                        <div>
                             @foreach($articlesAimes as $article)
-                                <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded transition">
-                                    {{-- Image miniature (optionnel) --}}
-                                    @if($article->image)
-                                        <img src="{{ asset($article->image) }}" class="w-16 h-16 object-cover rounded" alt="img">
-                                    @else
-                                        <div class="w-16 h-16 bg-gray-200 rounded flex items-center justify-center text-gray-400">?</div>
-                                    @endif
-
-                                    <div>
-                                        <a href="{{ route('article.show', $article->id) }}" class="text-lg font-semibold text-blue-600 hover:underline">
-                                            {{ $article->titre }}
-                                        </a>
-                                        <p class="text-sm text-gray-500">
-                                            {{ Str::limit($article->resume, 60) }}
-                                        </p>
-                                    </div>
-                                </div>
+                                <x-card-article :article="$article" />
                             @endforeach
                         </div>
                     @endif
