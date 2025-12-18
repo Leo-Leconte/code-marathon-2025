@@ -160,21 +160,31 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        // Charger les commentaires et leurs auteurs
+        // Charger commentaires + auteurs
         $article->load('avis.user');
 
-        // Comptage des vues (1 fois par session)
+        // Comptage des vues (1 par session)
         $viewed = session()->get('viewed_articles', []);
-
         if (!in_array($article->id, $viewed)) {
             $article->increment('nb_vues');
             $article->refresh();
-
-            $viewed[] = $article->id;
-            session()->put('viewed_articles', $viewed);
+            session()->push('viewed_articles', $article->id);
         }
 
-        return view('articles.show', compact('article'));
+        // 🔥 Articles en rapport
+        $articlesSimilaires = Article::where('id', '!=', $article->id)
+            ->where('en_ligne', true)
+            ->where(function ($query) use ($article) {
+                $query->where('rythme_id', $article->rythme_id)
+                    ->orWhere('accessibilite_id', $article->accessibilite_id)
+                    ->orWhere('conclusion_id', $article->conclusion_id);
+            })
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('articles.show', compact('article', 'articlesSimilaires'));
     }
+
 
 }

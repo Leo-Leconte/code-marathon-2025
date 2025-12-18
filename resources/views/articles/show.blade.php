@@ -97,7 +97,7 @@
                     </div>
 
                     <div class="bloc-texte">
-                        {!! nl2br(e($article->texte ?? '')) !!}
+                        {!! \App\Helpers\Markdown::parse($article->texte ?? '') !!}
                     </div>
 
                     <p class="infos-article">
@@ -144,5 +144,39 @@
                 </div>
             </div>
         </div>
+        <x-card-like-button :article="$article" />
+
+        <section>
+            <h3>Ajouter un commentaire</h3>
+
+            <form action="{{ route('articles.commentaires.store', $article) }}" method="POST">
+                @csrf
+
+                <textarea
+                        name="contenu"
+                        rows="4"
+                        required
+                        placeholder="Écrivez votre commentaire..."
+                ></textarea>
+
+                <button type="submit">
+                    Publier
+                </button>
+            </form>
+        </section>
+
+        @if(isset($articlesSimilaires) && $articlesSimilaires->count())
+            <div class="bloc-droite">
+                <h2 class="titre-bloc">Articles en rapport</h2>
+
+                <div class="liste-articles-similaires">
+                    @foreach($articlesSimilaires as $similaire)
+                        <x-card-article :article="$similaire" />
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
+
     @endsection
 </x-layout.app>

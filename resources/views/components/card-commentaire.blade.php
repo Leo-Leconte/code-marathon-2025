@@ -11,7 +11,7 @@
         </div>
 
         <div class="comment-body">
-            {!! nl2br(e($c->contenu ?? '')) !!}
+            {!! \App\Helpers\Markdown::parse($c->contenu ?? '') !!}
         </div>
     @else
         <div>Aucun commentaire disponible.</div>
