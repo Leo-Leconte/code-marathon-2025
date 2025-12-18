@@ -92,7 +92,7 @@
                     </div>
 
                     <div class="bloc-texte">
-                        {!! nl2br(e($article->texte ?? '')) !!}
+                        {!! \App\Helpers\Markdown::parse($article->texte ?? '') !!}
                     </div>
 
                     <p class="infos-article">
