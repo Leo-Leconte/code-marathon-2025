@@ -41,7 +41,7 @@ Bref : une aventure nocturne minimaliste, un suspense à hauteur d’enfant, et 
           
         ]);
 
-        for($i = 1; $i <= 50; $i++)
+        for($i = 1; $i <= 10; $i++)
             Article::create([
                 'titre' => $faker->text(20),
                 'resume' => $faker->realTextBetween(30, 100,  2),
