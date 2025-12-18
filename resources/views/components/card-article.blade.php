@@ -3,7 +3,7 @@
 <div class="carte-populaire" data-article-id="{{ $article->id ?? '' }}">
     <div style="display: flex; flex-direction: column; height: 100%;">
 
-        {{-- Logique de ton image (le fix storage) avec la classe CSS de dev --}}
+        {{-- Logique de l'image avec CSS --}}
         @if(isset($article) && !empty($article->image))
             @php
                 $cheminImage = str_starts_with($article->image, '/')
@@ -20,11 +20,11 @@
                 <h2 style="font-size: 14px; font-weight: bold; margin:0;">
                     {{ $article->titre ?? ($title ?? 'Titre') }}
                 </h2>
-                {{-- Ton résumé avec la limite de dev --}}
+                {{-- Résumé --}}
                 <p style="margin:0; opacity: 0.8;">
                     {{ Str::limit($article->resume ?? ($slot ?? 'Résumé absent'), 40) }}
                 </p>
-                {{-- Tes infos Rythme et Accessibilité (discret pour pas casser le design) --}}
+                {{-- Rythme et Accessibilité --}}
                 <small style="display:block; margin-top:5px; font-size:10px;">
                     {{ $article->rythme->nom ?? '' }} | {{ $article->accessibilite->nom ?? '' }}
                 </small>
