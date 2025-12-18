@@ -59,7 +59,7 @@
         <a class="ligne-article" href="{{ route('article.show', $article->id) }}">
             <div class="mini-image">
                 @if($article->image)
-                    <img src="{{ asset($article->image) }}" alt="img">
+                    <img src="{{ asset('storage/' . $article->image) }}" alt="img">
                 @else
                     <div class="mini-image-vide">?</div>
                 @endif

@@ -92,7 +92,7 @@
                     </div>
 
                     <div class="bloc-texte">
-                        {!! nl2br(e($article->texte ?? '')) !!}
+                        {!! \App\Helpers\Markdown::parse($article->texte ?? '') !!}
                     </div>
 
                     <p class="infos-article">
@@ -143,6 +143,19 @@
                 </button>
             </form>
         </section>
+
+        @if(isset($articlesSimilaires) && $articlesSimilaires->count())
+            <div class="bloc-droite">
+                <h2 class="titre-bloc">Articles en rapport</h2>
+
+                <div class="liste-articles-similaires">
+                    @foreach($articlesSimilaires as $similaire)
+                        <x-card-article :article="$similaire" />
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
 
     @endsection
 </x-layout.app>
