@@ -1,5 +1,4 @@
-@extends('components.layout.app')
-
+<x-layout.app title="Modifier l'article">
 @section('contenu')
     <h1>Modifier l'article</h1>
 
@@ -65,3 +64,4 @@
         </div>
     </form>
 @endsection
+</x-layout.app>

@@ -1,4 +1,4 @@
-@extends("components.layout.app")
+<x-layout.app title="Inscription">
 
 @section('contenu')
 
@@ -53,3 +53,4 @@
 </div>
 
 @endsection
+</x-layout.app>

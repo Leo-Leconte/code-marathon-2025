@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\LikeController;
 use App\Models\Article;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
@@ -22,10 +23,7 @@ Route::get('/test-vite', function () {
     return view('statiques.test-vite');
 })->name("test-vite");
 
-Route::get('/home', function () {
-    return view('statiques.home');
-})->name("home");
-
+Route::get('/home', [ArticleController::class, 'accueil'])->name('home');
 
 // Modif pour créer les articles
 Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
@@ -75,3 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/user/{user}', [UserController::class, 'update'])->name('user.update');
     Route::delete('/user/{user}', [UserController::class, 'destroy'])->name('user.destroy');
 });
+
+Route::post('/article/{article}/like', [LikeController::class, 'toggle'])
+    ->middleware('auth')
+    ->name('article.like');
