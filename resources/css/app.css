@@ -2482,3 +2482,14 @@ a {
     background: rgba(0, 0, 0, 0.20);
     text-align: center;
 }
+
+.carte-populaire .lien-badge {
+    color: inherit !important;
+    text-decoration: none !important;
+    display: inline-block;
+}
+
+.carte-populaire .lien-badge:hover {
+    opacity: 0.9;
+    text-decoration: none;
+}
