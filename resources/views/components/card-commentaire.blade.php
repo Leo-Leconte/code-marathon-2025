@@ -11,7 +11,7 @@
         </div>
 
         <div class="comment-body">
-            @markdown($c->contenu ?? '')
+            {!! nl2br(e($c->contenu ?? '')) !!}
         </div>
     @else
         <div>Aucun commentaire disponible.</div>
