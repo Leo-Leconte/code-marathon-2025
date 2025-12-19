@@ -64,12 +64,18 @@
             </div>
 
             {{-- Pagination --}}
-            <div>
+            <div class="pagination-wrapper">
                 @if(method_exists($articles, 'links'))
+                    <style>
+                        .pagination-wrapper nav svg {
+                            width: 1.2em;
+                            height: 1.2em;
+                            vertical-align: middle;
+                        }
+                    </style>
                     {{ $articles->links() }}
                 @endif
             </div>
-
         </main>
     @endsection
 </x-layout.app>
