@@ -29,7 +29,7 @@
             .banniere-accueil {
                 position: relative;
                 width: 100%;
-                height: 60vh;
+                height: 65vh;
                 overflow: hidden;
                 margin-bottom: 2rem;
                 background: black;
